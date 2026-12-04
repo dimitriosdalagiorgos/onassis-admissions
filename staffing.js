@@ -35,10 +35,8 @@ function range([low, high], fmt = percent, suffix = "%") {
 
 /* ---------- Tooltip, as on the admissions page ---------- */
 
-function showDetails(target, title, details, event) {
-  const list = node("dl");
-  for (const [label, value] of details) list.append(node("dt", label), node("dd", value));
-  tip.replaceChildren(node("strong", title), list);
+function showDetails(target, title, text, event) {
+  tip.replaceChildren(node("strong", title), node("p", text));
   tip.hidden = false;
   const box = target.getBoundingClientRect();
   const x = event?.pointerType === "mouse" ? event.clientX : box.left + 12;
@@ -51,7 +49,8 @@ function hideDetails() { tip.hidden = true; }
 
 function attachDetails(target, title, details) {
   target.tabIndex = 0;
-  target.setAttribute("aria-label", `${title}. ${details.map(([label, value]) => `${label}: ${value}`).join(". ")}`);
+  target.setAttribute("role", "img");
+  target.setAttribute("aria-label", `${title}: ${details}`);
   target.addEventListener("pointerenter", event => showDetails(target, title, details, event));
   target.addEventListener("pointermove", event => { if (event.pointerType === "mouse") showDetails(target, title, details, event); });
   target.addEventListener("pointerleave", () => { if (document.activeElement !== target) hideDetails(); });
@@ -62,23 +61,32 @@ function attachDetails(target, title, details) {
 
 /* ---------- Bars ---------- */
 
-function mixBar(share, counts) {
-  const [low, high] = share;
-  const bar = node("div", undefined, counts ? "mix large" : "mix");
-  bar.setAttribute("aria-hidden", "true");
-  const widths = [100 - high, high - low, low];
-  const labels = counts ?? ["", "", ""];
-  ["permanent", "uncertain", "substitute"].forEach((name, i) => {
-    if (widths[i] <= 0) return;
-    const segment = node("span", labels[i], name);
-    segment.style.width = widths[i] + "%";
+/* Permanent / uncertain / substitute segments, each with its own tooltip. */
+function mixBar(row, title, large = false) {
+  const [low, high] = row.share;
+  const [subsLow, subsHigh] = row.substitutes;
+  const bar = node("div", undefined, large ? "mix large" : "mix");
+  const segments = [
+    ["permanent", 100 - high, large ? integer.format(row.permanent) : "", "Μόνιμοι",
+      `${integer.format(row.permanent)} (${range([100 - high, 100 - low])} του προσωπικού)`],
+    ["uncertain", high - low, "", "Αβέβαιοι αναπληρωτές",
+      `${integer.format(subsHigh - subsLow)}: ανάκληση πρόσληψης που δεν αναφέρει σχολείο, ` +
+      "οπότε δεν είναι βέβαιο αν αφορά αυτό το σχολείο"],
+    ["substitute", low, large ? range(row.substitutes, integer, "") : "", "Αναπληρωτές",
+      `${range(row.substitutes, integer, "")} (${range(row.share)} του προσωπικού)`],
+  ];
+  for (const [name, width, label, heading, text] of segments) {
+    if (width <= 0) continue;
+    const segment = node("span", label, name);
+    segment.style.width = width + "%";
+    attachDetails(segment, `${title} · ${heading}`, text);
     bar.append(segment);
-  });
+  }
   return bar;
 }
 
 /* A bar from 0 to value on a scale of `maximum` with `steps` gridlines. */
-function metric(label, value, maximum, steps, text, minimum) {
+function metric(label, value, maximum, steps, text, minimum, title, details) {
   const cell = node("div");
   cell.append(node("span", label, "mobile-label"));
   const wrap = node("div", undefined, "metric");
@@ -90,6 +98,7 @@ function metric(label, value, maximum, steps, text, minimum) {
   bar.style.width = `${Math.max(0.6, 100 * value / maximum)}%`;
   track.append(bar);
   wrap.append(track, node("span", text, "metric-value"));
+  attachDetails(wrap, title, details);
   cell.append(wrap);
   return cell;
 }
@@ -100,21 +109,10 @@ function demandText(row) {
   return (row.complete ? "" : "≥") + decimal.format(row.choices / row.places);
 }
 
-function details(row) {
-  const lower = row.complete ? "" : "≥";
-  const result = [
-    ["Θέσεις τετραετούς θητείας", integer.format(row.places)],
-    ["Υποψήφιοι με 1η προτίμηση", lower + integer.format(row.choices)],
-    ["Υποψήφιοι ανά θέση", demandText(row)],
-    ["Θέσεις που καλύφθηκαν", `${integer.format(row.filled)} (${percent.format(100 * row.filled / row.places)}%)`],
-    ["Μόνιμοι", `${integer.format(row.permanent)} (${range([100 - row.share[1], 100 - row.share[0]])})`],
-    ["Αναπληρωτές", `${range(row.substitutes, integer, "")} (${range(row.share)})`],
-  ];
-  if (row.substitutes[0] !== row.substitutes[1]) {
-    result.push(["Εύρος αναπληρωτών", "Ανάκληση πρόσληψης χωρίς σχολείο"]);
-  }
-  if (!row.complete) result.push(["Σημείωση", "Λείπει μέρος των πινάκων αιτήσεων"]);
-  return result;
+function demandDetails(row) {
+  const lower = row.complete ? "" : "τουλάχιστον ";
+  return `${lower}${integer.format(row.choices)} υποψήφιοι με 1η προτίμηση για ${integer.format(row.places)} ` +
+    `θέσεις, ${demandText(row)} ανά θέση` + (row.complete ? "" : ". Λείπει μέρος των πινάκων αιτήσεων");
 }
 
 function chartRow(row) {
@@ -124,15 +122,16 @@ function chartRow(row) {
   const name = isSchool ? row.school : `${row.region} · σύνολο`;
   line.append(node("div", name, "mark-label"));
   const demand = metric("Υποψήφιοι με 1η προτίμηση ανά θέση", row.choices / row.places, demandSteps, demandSteps,
-    demandText(row), !row.complete);
+    demandText(row), !row.complete, `${name} · Ζήτηση θητείας`, demandDetails(row));
   demand.querySelector(".metric-track").classList.add("demand");
   line.append(demand);
   line.append(metric("Θέσεις θητείας που καλύφθηκαν", 100 * row.filled / row.places, 100, 2,
-    `${integer.format(row.filled)} / ${integer.format(row.places)}`));
+    `${integer.format(row.filled)} / ${integer.format(row.places)}`, false, `${name} · Κάλυψη θητείας`,
+    `${integer.format(row.filled)} από ${integer.format(row.places)} θέσεις, ` +
+    `${percent.format(100 * row.filled / row.places)}%`));
   const mix = node("div");
-  mix.append(node("span", "Μόνιμοι / Αναπληρωτές", "mobile-label"), mixBar(row.share));
+  mix.append(node("span", "Μόνιμοι / Αναπληρωτές", "mobile-label"), mixBar(row, name));
   line.append(mix);
-  attachDetails(line, name, details(row));
   return line;
 }
 
@@ -168,7 +167,7 @@ const labels = node("div", undefined, "network-labels");
 labels.append(node("span", `Μόνιμοι ${range([100 - network.share[1], 100 - network.share[0]])}`, "permanent"),
   node("span", `Αναπληρωτές ${range(network.share)}`, "substitute"));
 document.getElementById("staffing-network-mix").append(labels,
-  mixBar(network.share, [integer.format(network.permanent), "", substitutes]));
+  mixBar(network, "Δίκτυο", true));
 
 function stat(list, label, value, note) {
   const row = node("div");

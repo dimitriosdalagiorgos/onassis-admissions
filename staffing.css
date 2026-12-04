@@ -47,7 +47,7 @@
 .staffing-key .permanent { color: var(--permanent); }
 .staffing-key .substitute { color: var(--substitute); }
 .staffing-region + .staffing-region { margin-top: 10px; }
-.staffing-row { min-height: 38px; padding-block: 5px; border-top: 1px solid #e6edeb; cursor: help; }
+.staffing-row { min-height: 38px; padding-block: 5px; border-top: 1px solid #e6edeb; }
 .staffing-row:hover { background: #f1f7f5; }
 .staffing-row.region { background: #e7f0ec; border-top: 0; border-radius: 6px; font-weight: 720; }
 .staffing-row.highlighted { background: #bce7d7; box-shadow: inset 4px 0 #00715d; }
@@ -80,7 +80,11 @@
 .demand-sample, .mix-sample { flex: none; display: inline-block; width: 34px; height: 12px; border-radius: 3px; }
 .demand-sample.minimum { background: #7fb8aa; border-right: 3px double #fff; border-radius: 0 3px 3px 0; box-shadow: 1px 0 #7fb8aa; }
 .mix-sample { background: linear-gradient(to right, var(--permanent) 0 40%, var(--range) 40% 60%, var(--substitute) 60%); }
-.tooltip dl { grid-template-columns: auto auto; }
+.tooltip p { margin: .3rem 0 0; max-width: 300px; }
+.metric, .mix span { cursor: help; }
+.metric:hover .metric-track i, .metric:focus .metric-track i { filter: brightness(.82); }
+.mix span:hover, .mix span:focus { filter: brightness(.82); }
+.mix span:focus-visible { outline-offset: 1px; }
 
 @media (max-width: 760px) {
   .staffing-columns { display: none; }

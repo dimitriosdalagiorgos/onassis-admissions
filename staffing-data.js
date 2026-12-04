@@ -6,7 +6,7 @@ window.staffing = {
       "totals": [
         183,
         159,
-        29,
+        30,
         210
       ],
       "schoolCount": 20
@@ -33,10 +33,10 @@ window.staffing = {
       "complete": false,
       "filled": 155,
       "share": [
-        35.92,
-        35.92
+        35.86,
+        35.86
       ],
-      "permanent": 371,
+      "permanent": 372,
       "substitutes": [
         208,
         208
@@ -217,10 +217,10 @@ window.staffing = {
       "complete": false,
       "filled": 81,
       "share": [
-        32.17,
-        32.38
+        32.06,
+        32.28
       ],
-      "permanent": 213,
+      "permanent": 214,
       "substitutes": [
         101,
         102
@@ -357,5 +357,6 @@ window.staffing = {
       ]
     }
   ],
-  "kozaniSelection": 1
+  "kozaniSelection": 1,
+  "kozaniSecondments": 1
 };

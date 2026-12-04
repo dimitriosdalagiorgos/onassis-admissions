@@ -1,6 +1,6 @@
 "use strict";
 
-const { snapshots, composition, kozaniSelection } = window.staffing;
+const { snapshots, composition, kozaniSelection, kozaniSecondments } = window.staffing;
 const [latest] = snapshots;
 const oldest = snapshots.at(-1);
 const network = composition.find(row => row.region === "Δίκτυο");
@@ -140,13 +140,18 @@ document.getElementById("staffing-tenure-summary").textContent =
   network.places + " προκηρυχθείσες θέσεις με ενεργή αντιστοίχιση (" +
   percent.format(100 * network.filled / network.places) + "%)";
 
-if (kozaniSelection && latest.date === "2026-12-02") {
+if (kozaniSelection || kozaniSecondments) {
   const note = document.getElementById("staffing-kozani");
   const line = node("p");
   const source = node("a", "Κυρωμένος πίνακας ΔΕΔΗΜΩΣ, σελ. 4");
   source.href = selectionSource;
-  line.append(node("strong", "ΓΕΛ Κοζάνης"), " · " + kozaniSelection +
-    " κυρωμένη επιλογή για απόσπαση. Εκκρεμεί το τεκμήριο της τελικής πράξης. ", source);
+  line.append(node("strong", "ΓΕΛ Κοζάνης"), " · ");
+  if (Number.isInteger(kozaniSecondments)) {
+    line.append(integer.format(kozaniSecondments), kozaniSecondments === 1 ? " απόσπαση" : " αποσπάσεις",
+      " από τις τελικές πράξεις της ΠΔΕ Δυτικής Μακεδονίας.");
+  } else {
+    line.append(integer.format(kozaniSelection), " στον κυρωμένο πίνακα επιλογής για απόσπαση. ", source);
+  }
   note.append(line);
   note.hidden = false;
 }

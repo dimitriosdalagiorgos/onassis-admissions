@@ -26,6 +26,7 @@ window.staffing = {
   "composition": [
     {
       "school": null,
+      "code": null,
       "level": null,
       "region": "Δίκτυο",
       "places": 327,
@@ -44,6 +45,7 @@ window.staffing = {
     },
     {
       "school": null,
+      "code": null,
       "level": null,
       "region": "Αττική",
       "places": 150,
@@ -62,32 +64,45 @@ window.staffing = {
     },
     {
       "school": "Γυμνάσιο Αιγάλεω",
+      "code": "0501444",
       "level": "Γυμνάσιο",
       "region": "Αττική",
       "places": 9,
-      "choices": "small",
+      "choices": 2,
       "complete": false,
-      "filled": "small",
+      "filled": 1,
       "share": [
-        50,
-        55
+        52.63,
+        55.0
+      ],
+      "permanent": 9,
+      "substitutes": [
+        10,
+        11
       ]
     },
     {
-      "school": "ΓΕΛ Αιγάλεω",
+      "school": "Λύκειο Αιγάλεω",
+      "code": "0551450",
       "level": "Λύκειο",
       "region": "Αττική",
       "places": 14,
-      "choices": "small",
+      "choices": 4,
       "complete": true,
-      "filled": "small",
+      "filled": 2,
       "share": [
-        50,
-        55
+        50.0,
+        52.38
+      ],
+      "permanent": 10,
+      "substitutes": [
+        10,
+        11
       ]
     },
     {
       "school": "Γυμνάσιο Αχαρνών",
+      "code": "0502088",
       "level": "Γυμνάσιο",
       "region": "Αττική",
       "places": 31,
@@ -95,12 +110,18 @@ window.staffing = {
       "complete": true,
       "filled": 6,
       "share": [
-        45,
-        50
+        48.48,
+        50.0
+      ],
+      "permanent": 17,
+      "substitutes": [
+        16,
+        17
       ]
     },
     {
-      "school": "ΓΕΛ Αχαρνών",
+      "school": "Λύκειο Αχαρνών",
+      "code": "0552093",
       "level": "Λύκειο",
       "region": "Αττική",
       "places": 27,
@@ -108,12 +129,18 @@ window.staffing = {
       "complete": true,
       "filled": 9,
       "share": [
-        60,
-        65
+        61.11,
+        62.16
+      ],
+      "permanent": 14,
+      "substitutes": [
+        22,
+        23
       ]
     },
     {
       "school": "Γυμνάσιο Κολωνού",
+      "code": "0501072",
       "level": "Γυμνάσιο",
       "region": "Αττική",
       "places": 23,
@@ -121,12 +148,18 @@ window.staffing = {
       "complete": true,
       "filled": 12,
       "share": [
-        35,
-        40
+        35.48,
+        37.5
+      ],
+      "permanent": 20,
+      "substitutes": [
+        11,
+        12
       ]
     },
     {
-      "school": "ΓΕΛ Κολωνού",
+      "school": "Λύκειο Κολωνού",
+      "code": "0551072",
       "level": "Λύκειο",
       "region": "Αττική",
       "places": 19,
@@ -134,12 +167,18 @@ window.staffing = {
       "complete": true,
       "filled": 7,
       "share": [
-        30,
-        35
+        30.77,
+        33.33
+      ],
+      "permanent": 18,
+      "substitutes": [
+        8,
+        9
       ]
     },
     {
       "school": "Γυμνάσιο Περιστερίου",
+      "code": "0501720",
       "level": "Γυμνάσιο",
       "region": "Αττική",
       "places": 17,
@@ -147,12 +186,18 @@ window.staffing = {
       "complete": true,
       "filled": 9,
       "share": [
-        35,
-        45
+        38.46,
+        40.74
+      ],
+      "permanent": 16,
+      "substitutes": [
+        10,
+        11
       ]
     },
     {
-      "school": "ΓΕΛ Περιστερίου",
+      "school": "Λύκειο Περιστερίου",
+      "code": "0551720",
       "level": "Λύκειο",
       "region": "Αττική",
       "places": 10,
@@ -160,12 +205,18 @@ window.staffing = {
       "complete": false,
       "filled": 6,
       "share": [
-        25,
-        30
+        25.0,
+        27.59
+      ],
+      "permanent": 21,
+      "substitutes": [
+        7,
+        8
       ]
     },
     {
       "school": null,
+      "code": null,
       "level": null,
       "region": "Θεσσαλονίκη",
       "places": 25,
@@ -184,6 +235,7 @@ window.staffing = {
     },
     {
       "school": "Γυμνάσιο Θεσσαλονίκης",
+      "code": "1901182",
       "level": "Γυμνάσιο",
       "region": "Θεσσαλονίκη",
       "places": 14,
@@ -191,12 +243,18 @@ window.staffing = {
       "complete": true,
       "filled": 13,
       "share": [
-        15,
-        20
+        18.18,
+        18.18
+      ],
+      "permanent": 18,
+      "substitutes": [
+        4,
+        4
       ]
     },
     {
-      "school": "ΓΕΛ Θεσσαλονίκης",
+      "school": "Λύκειο Θεσσαλονίκης",
+      "code": "1951130",
       "level": "Λύκειο",
       "region": "Θεσσαλονίκη",
       "places": 11,
@@ -204,12 +262,18 @@ window.staffing = {
       "complete": true,
       "filled": 9,
       "share": [
+        0.0,
+        6.25
+      ],
+      "permanent": 15,
+      "substitutes": [
         0,
-        10
+        1
       ]
     },
     {
       "school": null,
+      "code": null,
       "level": null,
       "region": "Υπόλοιπη χώρα",
       "places": 152,
@@ -228,6 +292,7 @@ window.staffing = {
     },
     {
       "school": "Γυμνάσιο Ηρακλείου",
+      "code": "1701053",
       "level": "Γυμνάσιο",
       "region": "Υπόλοιπη χώρα",
       "places": 16,
@@ -235,12 +300,18 @@ window.staffing = {
       "complete": true,
       "filled": 14,
       "share": [
-        15,
-        20
+        16.67,
+        19.35
+      ],
+      "permanent": 25,
+      "substitutes": [
+        5,
+        6
       ]
     },
     {
-      "school": "ΓΕΛ Ηρακλείου",
+      "school": "Λύκειο Ηρακλείου",
+      "code": "1790070",
       "level": "Λύκειο",
       "region": "Υπόλοιπη χώρα",
       "places": 6,
@@ -248,12 +319,18 @@ window.staffing = {
       "complete": false,
       "filled": 6,
       "share": [
-        0,
-        5
+        4.76,
+        4.76
+      ],
+      "permanent": 20,
+      "substitutes": [
+        1,
+        1
       ]
     },
     {
       "school": "Γυμνάσιο Κοζάνης",
+      "code": "2701020",
       "level": "Γυμνάσιο",
       "region": "Υπόλοιπη χώρα",
       "places": 11,
@@ -261,12 +338,18 @@ window.staffing = {
       "complete": false,
       "filled": 10,
       "share": [
-        15,
-        25
+        18.18,
+        21.74
+      ],
+      "permanent": 18,
+      "substitutes": [
+        4,
+        5
       ]
     },
     {
-      "school": "ΓΕΛ Κοζάνης",
+      "school": "Λύκειο Κοζάνης",
+      "code": "2751020",
       "level": "Λύκειο",
       "region": "Υπόλοιπη χώρα",
       "places": 16,
@@ -274,12 +357,18 @@ window.staffing = {
       "complete": true,
       "filled": 11,
       "share": [
-        25,
-        30
+        26.19,
+        27.91
+      ],
+      "permanent": 31,
+      "substitutes": [
+        11,
+        12
       ]
     },
     {
       "school": "Γυμνάσιο Ξάνθης",
+      "code": "3701010",
       "level": "Γυμνάσιο",
       "region": "Υπόλοιπη χώρα",
       "places": 20,
@@ -287,12 +376,18 @@ window.staffing = {
       "complete": true,
       "filled": 9,
       "share": [
-        40,
-        45
+        42.11,
+        43.59
+      ],
+      "permanent": 22,
+      "substitutes": [
+        16,
+        17
       ]
     },
     {
-      "school": "ΓΕΛ Ξάνθης",
+      "school": "Λύκειο Ξάνθης",
+      "code": "3751020",
       "level": "Λύκειο",
       "region": "Υπόλοιπη χώρα",
       "places": 20,
@@ -300,25 +395,37 @@ window.staffing = {
       "complete": true,
       "filled": 12,
       "share": [
-        25,
-        35
+        29.55,
+        31.11
+      ],
+      "permanent": 31,
+      "substitutes": [
+        13,
+        14
       ]
     },
     {
       "school": "Γυμνάσιο Πύργου",
+      "code": "1501020",
       "level": "Γυμνάσιο",
       "region": "Υπόλοιπη χώρα",
       "places": 20,
       "choices": 6,
       "complete": true,
-      "filled": "small",
+      "filled": 4,
       "share": [
-        60,
-        65
+        62.5,
+        64.0
+      ],
+      "permanent": 9,
+      "substitutes": [
+        15,
+        16
       ]
     },
     {
-      "school": "ΓΕΛ Πύργου",
+      "school": "Λύκειο Πύργου",
+      "code": "1551020",
       "level": "Λύκειο",
       "region": "Υπόλοιπη χώρα",
       "places": 12,
@@ -326,25 +433,37 @@ window.staffing = {
       "complete": false,
       "filled": 5,
       "share": [
-        25,
-        35
+        27.27,
+        30.43
+      ],
+      "permanent": 16,
+      "substitutes": [
+        6,
+        7
       ]
     },
     {
       "school": "Γυμνάσιο Ρόδου",
+      "code": "1001030",
       "level": "Γυμνάσιο",
       "region": "Υπόλοιπη χώρα",
       "places": 17,
       "choices": 5,
       "complete": false,
-      "filled": "small",
+      "filled": 4,
       "share": [
-        30,
-        40
+        33.33,
+        35.29
+      ],
+      "permanent": 22,
+      "substitutes": [
+        11,
+        12
       ]
     },
     {
-      "school": "ΓΕΛ Ρόδου",
+      "school": "Λύκειο Ρόδου",
+      "code": "1051030",
       "level": "Λύκειο",
       "region": "Υπόλοιπη χώρα",
       "places": 14,
@@ -352,11 +471,14 @@ window.staffing = {
       "complete": true,
       "filled": 6,
       "share": [
-        35,
-        40
+        35.48,
+        37.5
+      ],
+      "permanent": 20,
+      "substitutes": [
+        11,
+        12
       ]
     }
-  ],
-  "kozaniSelection": 1,
-  "kozaniSecondments": 1
+  ]
 };

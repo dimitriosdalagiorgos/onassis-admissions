@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Στελέχωση των Δημόσιων Ωνάσειων Σχολείων ανά σχολείο και σχολικό έτος.">
   <title>Στελέχωση στα Δημόσια Ωνάσεια Σχολεία</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="staffing.css?v=infographic">
-  <script defer src="staffing-data.js?v=kozani"></script>
-  <script defer src="staffing.js?v=kozani"></script>
+  <link rel="stylesheet" href="style.css?v=highlight">
+  <link rel="stylesheet" href="staffing.css?v=exact">
+  <script defer src="staffing-data.js?v=exact"></script>
+  <script defer src="staffing.js?v=exact"></script>
 </head>
 <body>
   <header class="masthead">
@@ -17,42 +17,76 @@
       <nav aria-label="Πλοήγηση"><a href="./">Εισαγωγές</a><a href="staffing.html" aria-current="page">Στελέχωση</a><a href="#sources">Πηγές</a></nav>
     </div>
   </header>
-  <main>
-    <header class="staffing-hero">
-      <div class="shell"><h1>Ποιοι στελεχώνουν τα Ωνάσεια;</h1><p id="staffing-date"></p></div>
-    </header>
-    <div class="shell staffing-panels">
+  <main class="shell">
+    <section class="intro">
+      <p class="period" id="staffing-date"></p>
+      <h1>Στελέχωση των Ωνασείων</h1>
+      <p>Ποιοι εκπαιδευτικοί υπηρετούν στα σχολεία του δικτύου και πόσο ζητήθηκαν οι θέσεις τετραετούς θητείας.</p>
+    </section>
+
     <section class="staffing-panel" aria-labelledby="network-title">
-      <h2 id="network-title">Μόνιμοι και αναπληρωτές</h2>
-      <p id="staffing-network-summary" class="staffing-muted"></p>
+      <h2 id="network-title">Μόνιμοι και αναπληρωτές στο δίκτυο</h2>
+      <p id="staffing-network-summary" class="staffing-lead"></p>
       <div id="staffing-network-mix"></div>
-      <ul class="staffing-counts" id="staffing-counts"></ul>
-      <dl class="staffing-comparison" id="staffing-comparison"></dl>
-      <p class="staffing-muted">Οι ανακλήσεις αφαιρούνται από τις δημοσιευμένες τοποθετήσεις αναπληρωτών. Η κάλυψη των τελικών πράξεων απόσπασης είναι μερική. Η πραγματική υπηρεσία παραμένει μη διαθέσιμη.</p>
-    </section>
-    <section class="staffing-panel" aria-labelledby="staffing-schools-title">
-      <h2 id="staffing-schools-title">Τετραετής θητεία και στελέχωση ανά σχολείο</h2>
-      <p id="staffing-tenure-summary"></p>
-      <div class="staffing-options">
-        <label>Βαθμίδα<select id="staffing-level"><option value="">Όλες</option><option>Γυμνάσιο</option><option>Λύκειο</option></select></label>
-        <p id="staffing-coverage" class="staffing-muted" role="status"></p>
+      <div class="staffing-figures">
+        <div>
+          <h3>Μόνιμοι, ανά τρόπο τοποθέτησης</h3>
+          <dl class="staffing-stats" id="staffing-counts"></dl>
+        </div>
+        <div>
+          <h3 id="staffing-years"></h3>
+          <dl class="staffing-stats" id="staffing-comparison"></dl>
+        </div>
       </div>
-      <div class="staffing-columns" aria-hidden="true"><span>Σχολείο</span><span>Πρώτες προτιμήσεις / θέση</span><span>Κάλυψη θητείας</span><span class="staffing-legend"><b>Μόνιμοι</b><span>50%</span><b>Αναπληρωτές</b></span></div>
-      <div id="staffing-regions"></div>
-      <p class="staffing-muted">Οι πρώτες προτιμήσεις μετρούν τις εγγραφές που δημοσιεύτηκαν. Το ≥ δηλώνει ελλιπή πίνακα. Η κάλυψη μετρά αντιστοιχίσεις με ενεργή τετραετή θητεία. Η γκρίζα ζώνη δείχνει το εύρος του μεριδίου αναπληρωτών, με σχολικά όρια σε βήματα 5 ποσοστιαίων μονάδων. Οι ενδείξεις «1–4» προστατεύουν τα μικρά πλήθη.</p>
-      <aside class="staffing-kozani" id="staffing-kozani" hidden></aside>
+      <p class="staffing-note">Μετράμε τις τοποθετήσεις που ισχύουν βάσει των δημοσιευμένων αποφάσεων, όχι το προσωπικό που πράγματι παρουσιάστηκε. Για τις αποσπάσεις βρέθηκαν αποφάσεις μόνο από ορισμένες Περιφερειακές Διευθύνσεις, οπότε ο αριθμός τους είναι κατώτατος.</p>
     </section>
-    <section id="sources" class="staffing-panel" aria-labelledby="staffing-sources-title">
-      <h2 id="staffing-sources-title">Κάλυψη και πηγές</h2>
-      <p>Οι απογραφές της 2ας Δεκεμβρίου καλύπτουν 12 σχολεία το 2025–2026 και 20 το 2026–2027. Η τετραετής θητεία εφαρμόζεται από το 2026–2027. Οι διαθέσιμες τελικές πράξεις απόσπασης καλύπτουν μέρος του δικτύου. <a href="https://dedimos.minedu.gov.gr/wp-content/uploads/2025/03/FEK_18175_17-02-2025.pdf">ΦΕΚ ένταξης Β΄ 658/2025</a> · <a href="https://api.et.gr/apiFEK/2/2025/7005/pdf">ΦΕΚ δικτύου Β΄ 7005/2025</a></p>
-      <ul>
-        <li>Θητεία. <a href="https://www.minedu.gov.gr/news-and-events/31-sxoleia/2102-dimosia-onaseia-sxoleia-dim-o-s/70446-topothetese-ekpaideutikon-me-diete-theteia-sta-demosia-onaseia-scholeia-dem-o-s-gia-ta-scholika-ete-2026-2027-kai-2027-2028">Διετής θητεία 2026–2028</a> · <a href="https://www.minedu.gov.gr/news-and-events/31-sxoleia/2102-dimosia-onaseia-sxoleia-dim-o-s/70719-28-08-26-topothetese-ekpaideutikon-d-e-me-tetraete-theteia-sta-demosia-onaseia-scholeia-dem-o-s-gia-ta-scholika-ete-2026-2027-2027-2028-2028-2029-kai-2029-2030-orthe-epanalepse">Ορθή επανάληψη τετραετούς θητείας</a></li>
-        <li>Ενδεικτικές τελικές πράξεις απόσπασης. <a href="https://kmaked.pde.sch.gr/2025/08/22/apospasi-monimon-ekpaideftikon-defterovathmias-ekpaidefsis-gia-plirosi-leitourgikon-kenon-sta-dimosia-onaseia-scholeia-tis-kentrikis-makedonias-diarkeias-enos-1-didaktikou-etous-2025-2026/">ΠΔΕ Κεντρικής Μακεδονίας 2025–2026</a> · <a href="https://www.pdekritis.gr/2026/10/06/51239/">ΠΔΕ Κρήτης 2026–2027</a></li>
-        <li>Πρώτες φάσεις αναπληρωτών. <a href="https://www.minedu.gov.gr/site/62719-15-09-25-proslipseis-121-anapliroton-sta-dimosia-onaseia-sxoleia">ΥΠΑΙΘΑ 2025–2026</a> · <a href="https://www.minedu.gov.gr/site/70741-01-09-26-proslepseis-142-ekpaideutikon-deuterobathmias-ekpaideuses-os-prosorinon-anapleroton-me-schese-ergasias-idiotikou-dikaiou-orismenou-chronou-sta-demosia-onaseia-scholeia-gia-to-didaktiko-etos-2026-2027">ΥΠΑΙΘΑ 2026–2027</a></li>
+
+    <section class="staffing-schools" aria-labelledby="staffing-schools-title">
+      <div class="section-head">
+        <h2 id="staffing-schools-title">Ανά σχολείο</h2>
+      </div>
+      <div class="control-grid">
+        <label>Βαθμίδα<select id="staffing-level"><option value="">Όλες</option><option>Γυμνάσιο</option><option>Λύκειο</option></select></label>
+        <label>Επισήμανση σχολείου<select id="staffing-highlight"><option value="">Καμία επισήμανση</option></select></label>
+      </div>
+      <p class="chart-note" id="staffing-tenure-summary"></p>
+      <div class="chart staffing-chart">
+        <div class="staffing-columns">
+          <span class="chart-key">Σχολείο</span>
+          <div>
+            <h3>Ζήτηση θητείας</h3>
+            <span class="chart-key">Υποψήφιοι 1ης προτίμησης ανά θέση</span>
+            <div class="axis-labels" id="demand-axis" aria-hidden="true"></div>
+          </div>
+          <div>
+            <h3>Κάλυψη θητείας</h3>
+            <span class="chart-key">Θέσεις που καλύφθηκαν</span>
+            <div class="axis-labels" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+          </div>
+          <div>
+            <h3>Σύνθεση προσωπικού</h3>
+            <span class="staffing-key"><b class="permanent">Μόνιμοι</b><b class="substitute">Αναπληρωτές</b></span>
+            <div class="axis-labels" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+          </div>
+        </div>
+        <div id="staffing-regions"></div>
+      </div>
+      <p class="coverage">Πέρασε τον δείκτη πάνω από μια γραμμή ή επίλεξέ τη με Tab για τις τιμές.</p>
+      <ul class="staffing-legend">
+        <li><i class="demand-sample parity" aria-hidden="true"></i>Η έντονη γραμμή στο 1 σημαίνει έναν υποψήφιο για κάθε θέση. Δεξιά της υπάρχει ανταγωνισμός, αριστερά της περισσεύουν θέσεις.</li>
+        <li><i class="demand-sample minimum" aria-hidden="true"></i>Ανοιχτόχρωμη μπάρα με ≥: λείπει μέρος των πινάκων αιτήσεων, άρα ο αριθμός είναι κατώτατος.</li>
+        <li><i class="mix-sample" aria-hidden="true"></i>Γκρι τμήμα: ανάκληση πρόσληψης αναπληρωτή που δεν αναφέρει σχολείο, οπότε δεν είναι βέβαιο αν αφορά το συγκεκριμένο σχολείο.</li>
       </ul>
     </section>
-    </div>
+
+    <section id="sources" class="method" aria-labelledby="staffing-sources-title">
+      <h2 id="staffing-sources-title">Πηγές</h2>
+      <p>Απογραφές στις 2 Δεκεμβρίου 2025 και 2026. Η τετραετής θητεία ισχύει από το 2026–2027. <a href="https://dedimos.minedu.gov.gr/wp-content/uploads/2025/03/FEK_18175_17-02-2025.pdf">ΦΕΚ ένταξης Β΄ 658/2025</a> · <a href="https://api.et.gr/apiFEK/2/2025/7005/pdf">ΦΕΚ δικτύου Β΄ 7005/2025</a></p>
+      <p>Θητεία: <a href="https://www.minedu.gov.gr/news-and-events/31-sxoleia/2102-dimosia-onaseia-sxoleia-dim-o-s/70446-topothetese-ekpaideutikon-me-diete-theteia-sta-demosia-onaseia-scholeia-dem-o-s-gia-ta-scholika-ete-2026-2027-kai-2027-2028">Διετής θητεία 2026–2028</a> · <a href="https://www.minedu.gov.gr/news-and-events/31-sxoleia/2102-dimosia-onaseia-sxoleia-dim-o-s/70719-28-08-26-topothetese-ekpaideutikon-d-e-me-tetraete-theteia-sta-demosia-onaseia-scholeia-dem-o-s-gia-ta-scholika-ete-2026-2027-2027-2028-2028-2029-kai-2029-2030-orthe-epanalepse">Τετραετής θητεία 2026–2030 (ορθή επανάληψη)</a></p>
+      <p>Αποσπάσεις, ενδεικτικά: <a href="https://kmaked.pde.sch.gr/2025/08/22/apospasi-monimon-ekpaideftikon-defterovathmias-ekpaidefsis-gia-plirosi-leitourgikon-kenon-sta-dimosia-onaseia-scholeia-tis-kentrikis-makedonias-diarkeias-enos-1-didaktikou-etous-2025-2026/">ΠΔΕ Κεντρικής Μακεδονίας 2025–2026</a> · <a href="https://www.pdekritis.gr/2026/10/06/51239/">ΠΔΕ Κρήτης 2026–2027</a></p>
+      <p>Αναπληρωτές, πρώτες φάσεις: <a href="https://www.minedu.gov.gr/site/62719-15-09-25-proslipseis-121-anapliroton-sta-dimosia-onaseia-sxoleia">ΥΠΑΙΘΑ 2025–2026</a> · <a href="https://www.minedu.gov.gr/site/70741-01-09-26-proslepseis-142-ekpaideutikon-deuterobathmias-ekpaideuses-os-prosorinon-anapleroton-me-schese-ergasias-idiotikou-dikaiou-orismenou-chronou-sta-demosia-onaseia-scholeia-gia-to-didaktiko-etos-2026-2027">ΥΠΑΙΘΑ 2026–2027</a>. Οι ανακλήσεις έχουν αφαιρεθεί.</p>
+    </section>
   </main>
-  <noscript><p class="shell">Τα φίλτρα και οι πίνακες στελέχωσης χρειάζονται JavaScript.</p></noscript>
+  <noscript><p class="shell">Τα γραφήματα στελέχωσης χρειάζονται JavaScript.</p></noscript>
 </body>
 </html>

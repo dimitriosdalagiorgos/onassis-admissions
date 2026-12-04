@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Σύγκριση αιτήσεων, συμμετοχής και βαθμών εισαγωγής στα Δημόσια Ωνάσεια Σχολεία ανά σχολείο, έτος και εξέταση.">
+  <title>Εισαγωγές στα Δημόσια Ωνάσεια Σχολεία</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <a href="./" class="brand">Δημόσια Ωνάσεια Σχολεία</a>
+      <nav aria-label="Στη σελίδα"><a href="#comparison">Σύγκριση</a><a href="#results">Πίνακας</a><a href="#sources">Πηγές</a></nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="period">Σχολικά έτη 2025–26 και 2026–27</p>
+      <h1>Εισαγωγές στα Ωνάσεια</h1>
+      <p>Σύγκρινε αιτήσεις, συμμετοχή και βαθμούς επιτυχόντων ανά σχολείο. Το Λύκειο Κοζάνης επισημαίνεται σε κάθε σύγκριση.</p>
+    </section>
+    <section id="comparison" aria-labelledby="comparison-title">
+      <div class="control-grid">
+        <label>Βαθμίδα<select id="level"><option>Λύκειο</option><option>Γυμνάσιο</option><option value="all">Όλες</option></select></label>
+        <label>Σχολικό έτος<select id="year"><option value="all">Και τα δύο έτη</option><option>2025–26</option><option>2026–27</option></select></label>
+        <label>Εξέταση<select id="phase"></select></label>
+        <label id="grade-filter" hidden>Τάξη<select id="grade"><option value="all">Όλες οι τάξεις</option><option>Α΄</option><option>Β΄</option></select></label>
+        <label>Σχολείο<select id="school"><option value="all">Όλα τα σχολεία</option></select></label>
+      </div>
+      <div class="section-head">
+        <h2 id="comparison-title">Σύγκριση σχολείων</h2>
+        <div class="switch" aria-label="Μετρική σύγκρισης">
+          <button type="button" aria-pressed="true" data-view="scores">Βαθμοί επιτυχόντων</button>
+          <button type="button" aria-pressed="false" data-view="attendance">Αιτήσεις και συμμετοχή</button>
+        </div>
+      </div>
+      <p class="chart-note" id="chart-note"></p>
+      <div class="chart-grid" id="charts"></div>
+      <p id="coverage" class="coverage" aria-live="polite"></p>
+    </section>
+    <section id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Πίνακας ανά σχολείο</h2>
+      <div class="table-wrap" tabindex="0" aria-label="Αποτελέσματα ανά σχολείο">
+        <table>
+          <thead><tr><th scope="col">Σχολείο</th><th scope="col">Έτος</th><th scope="col">Τάξη</th><th scope="col">Αιτήσεις</th><th scope="col">Εξετασθέντες</th><th scope="col">Συμμετοχή</th><th scope="col">Επιτυχόντες</th><th scope="col">Διάμεσος</th><th scope="col">Πηγές</th></tr></thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="sources" class="method" aria-labelledby="sources-title">
+      <h2 id="sources-title">Πώς διαβάζονται τα στοιχεία</h2>
+      <p>Οι αιτήσεις μετρούν μοναδικούς κωδικούς. Προτεραιότητα έχουν οι κατάλογοι με κωδικό αίτησης και τυχαίο αριθμό προτεραιότητας (Τ.Α.Π.) που χρονολογούνται έως την εξέταση. Ο πίνακας εμφανίζει τον τύπο του διαθέσιμου καταλόγου. Οι κωδικοί διασταυρώνονται με τα δημοσιευμένα αποτελέσματα της ίδιας φάσης.</p>
+      <p>Το σύμβολο ≥ δηλώνει κατώτατο όριο εξετασθέντων με βάση διαθέσιμους βαθμούς επιτυχόντων και επιλαχόντων. Η παύλα δηλώνει μη διαθέσιμη τιμή.</p>
+      <p>Τα box plots δείχνουν τους βαθμούς των ανακοινωμένων επιτυχόντων σε κλίμακα 0–100. Το κουτί εκτείνεται από το πρώτο έως το τρίτο τεταρτημόριο και η εσωτερική γραμμή δείχνει τη διάμεσο. Τα μουστάκια φτάνουν έως τις ακραίες τιμές εντός 1,5 διατεταρτημοριακού εύρους. Οι δοκιμασίες διαφέρουν ανά έτος και φάση.</p>
+      <p>Η δημόσια σελίδα εμφανίζει κατανομές για ομάδες με τουλάχιστον πέντε βαθμούς.</p>
+      <p>Στην κύρια εξέταση του 2026 ανακοινώθηκαν 3.945 αιτήσεις και 3.450 συμμετοχές για το σύνολο του δικτύου. <a href="https://www.minedu.gov.gr/site/64648-31-03-26-oloklirothike-i-ypovoli-aitiseon-gia-ta-protypa-ta-peiramatika-ta-dimosia-onaseia-kai-ta-protypa-ekklisiastika-sxoleia">ΥΠΑΙΘΑ</a> · <a href="https://www.onassis.org/el/news/the-admission-results-for-the-onassis-public-schools-for-the-20262027-school-year-have-been-announced">Ίδρυμα Ωνάση</a></p>
+    </section>
+  </main>
+  <noscript><p class="shell">Η διαδραστική σύγκριση χρειάζεται JavaScript.</p></noscript>
+</body>
+</html>

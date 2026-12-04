@@ -5,8 +5,8 @@ window.staffing = {
       "year": "2026–2027",
       "totals": [
         183,
-        159,
-        30,
+        158,
+        40,
         210
       ],
       "schoolCount": 20
@@ -17,7 +17,7 @@ window.staffing = {
       "totals": [
         119,
         "na",
-        76,
+        89,
         183
       ],
       "schoolCount": 12
@@ -32,15 +32,15 @@ window.staffing = {
       "places": 327,
       "choices": 284,
       "complete": false,
-      "filled": 155,
+      "filled": 154,
       "share": [
-        35.86,
-        35.86
+        34.76,
+        34.76
       ],
-      "permanent": 372,
+      "permanent": 381,
       "substitutes": [
-        208,
-        208
+        203,
+        203
       ]
     },
     {
@@ -51,15 +51,15 @@ window.staffing = {
       "places": 150,
       "choices": 94,
       "complete": false,
-      "filled": 52,
+      "filled": 51,
       "share": [
-        44.69,
-        44.93
+        45.05,
+        45.29
       ],
-      "permanent": 125,
+      "permanent": 122,
       "substitutes": [
-        101,
-        102
+        100,
+        101
       ]
     },
     {
@@ -72,10 +72,10 @@ window.staffing = {
       "complete": false,
       "filled": 1,
       "share": [
-        52.63,
-        55.0
+        47.62,
+        50.0
       ],
-      "permanent": 9,
+      "permanent": 11,
       "substitutes": [
         10,
         11
@@ -91,10 +91,10 @@ window.staffing = {
       "complete": true,
       "filled": 2,
       "share": [
-        50.0,
-        52.38
+        52.63,
+        55.0
       ],
-      "permanent": 10,
+      "permanent": 9,
       "substitutes": [
         10,
         11
@@ -110,10 +110,10 @@ window.staffing = {
       "complete": true,
       "filled": 6,
       "share": [
-        48.48,
-        50.0
+        50.0,
+        51.52
       ],
-      "permanent": 17,
+      "permanent": 16,
       "substitutes": [
         16,
         17
@@ -129,10 +129,10 @@ window.staffing = {
       "complete": true,
       "filled": 9,
       "share": [
-        61.11,
-        62.16
+        62.86,
+        63.89
       ],
-      "permanent": 14,
+      "permanent": 13,
       "substitutes": [
         22,
         23
@@ -165,7 +165,7 @@ window.staffing = {
       "places": 19,
       "choices": 12,
       "complete": true,
-      "filled": 7,
+      "filled": 6,
       "share": [
         30.77,
         33.33
@@ -186,10 +186,10 @@ window.staffing = {
       "complete": true,
       "filled": 9,
       "share": [
-        38.46,
-        40.74
+        40.0,
+        42.31
       ],
-      "permanent": 16,
+      "permanent": 15,
       "substitutes": [
         10,
         11
@@ -205,13 +205,13 @@ window.staffing = {
       "complete": false,
       "filled": 6,
       "share": [
-        25.0,
-        27.59
+        23.08,
+        25.93
       ],
-      "permanent": 21,
+      "permanent": 20,
       "substitutes": [
-        7,
-        8
+        6,
+        7
       ]
     },
     {
@@ -224,13 +224,13 @@ window.staffing = {
       "complete": true,
       "filled": 22,
       "share": [
-        10.81,
-        13.16
+        8.11,
+        10.53
       ],
-      "permanent": 33,
+      "permanent": 34,
       "substitutes": [
-        4,
-        5
+        3,
+        4
       ]
     },
     {
@@ -243,13 +243,13 @@ window.staffing = {
       "complete": true,
       "filled": 13,
       "share": [
-        18.18,
-        18.18
+        14.29,
+        14.29
       ],
       "permanent": 18,
       "substitutes": [
-        4,
-        4
+        3,
+        3
       ]
     },
     {
@@ -263,9 +263,9 @@ window.staffing = {
       "filled": 9,
       "share": [
         0.0,
-        6.25
+        5.88
       ],
-      "permanent": 15,
+      "permanent": 16,
       "substitutes": [
         0,
         1
@@ -281,13 +281,13 @@ window.staffing = {
       "complete": false,
       "filled": 81,
       "share": [
-        32.06,
-        32.28
+        30.34,
+        30.56
       ],
-      "permanent": 214,
+      "permanent": 225,
       "substitutes": [
-        101,
-        102
+        98,
+        99
       ]
     },
     {
@@ -300,10 +300,10 @@ window.staffing = {
       "complete": true,
       "filled": 14,
       "share": [
-        16.67,
-        19.35
+        16.13,
+        18.75
       ],
-      "permanent": 25,
+      "permanent": 26,
       "substitutes": [
         5,
         6
@@ -376,13 +376,13 @@ window.staffing = {
       "complete": true,
       "filled": 9,
       "share": [
-        42.11,
-        43.59
+        35.9,
+        37.5
       ],
-      "permanent": 22,
+      "permanent": 25,
       "substitutes": [
-        16,
-        17
+        14,
+        15
       ]
     },
     {
@@ -395,10 +395,10 @@ window.staffing = {
       "complete": true,
       "filled": 12,
       "share": [
-        29.55,
-        31.11
+        28.89,
+        30.43
       ],
-      "permanent": 31,
+      "permanent": 32,
       "substitutes": [
         13,
         14
@@ -414,13 +414,13 @@ window.staffing = {
       "complete": true,
       "filled": 4,
       "share": [
-        62.5,
-        64.0
+        56.0,
+        57.69
       ],
-      "permanent": 9,
+      "permanent": 11,
       "substitutes": [
-        15,
-        16
+        14,
+        15
       ]
     },
     {
@@ -452,10 +452,10 @@ window.staffing = {
       "complete": false,
       "filled": 4,
       "share": [
-        33.33,
-        35.29
+        32.35,
+        34.29
       ],
-      "permanent": 22,
+      "permanent": 23,
       "substitutes": [
         11,
         12
@@ -471,10 +471,10 @@ window.staffing = {
       "complete": true,
       "filled": 6,
       "share": [
-        35.48,
-        37.5
+        32.35,
+        34.29
       ],
-      "permanent": 20,
+      "permanent": 23,
       "substitutes": [
         11,
         12

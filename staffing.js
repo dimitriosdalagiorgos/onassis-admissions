@@ -182,7 +182,7 @@ const counts = document.getElementById("staffing-counts");
 const [twoYear, fourYear, secondments] = latest.totals;
 stat(counts, "Διετής θητεία", integer.format(twoYear));
 stat(counts, "Τετραετής θητεία", integer.format(fourYear));
-stat(counts, "Απόσπαση", "≥" + integer.format(secondments), "μερικά στοιχεία");
+stat(counts, "Απόσπαση", integer.format(secondments));
 stat(counts, "Σύνολο μονίμων", integer.format(network.permanent));
 
 document.getElementById("staffing-years").textContent = `Από το ${oldest.year} στο ${latest.year}`;
@@ -192,6 +192,7 @@ stat(comparison, "Σχολεία", change(oldest.schoolCount, latest.schoolCount
 stat(comparison, "Μόνιμοι με διετή θητεία", change(oldest.totals[0], latest.totals[0]));
 stat(comparison, "Μόνιμοι με τετραετή θητεία", change(oldest.totals[1], latest.totals[1]),
   oldest.totals[1] === "na" ? "νέος θεσμός" : undefined);
+stat(comparison, "Μόνιμοι με απόσπαση", change(oldest.totals[2], latest.totals[2]));
 stat(comparison, "Προσλήψεις αναπληρωτών", change(oldest.totals[3], latest.totals[3]));
 
 /* ---------- School chart ---------- */

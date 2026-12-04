@@ -48,15 +48,46 @@ window.admissions = {
       "year": "2025–26",
       "phase": "main",
       "grade": "Α΄",
-      "applications": null,
-      "winners": null,
-      "attended": null,
-      "attendanceStatus": "unknown",
-      "attendanceRate": null,
-      "roster": "",
-      "box": null,
+      "applications": 345,
+      "winners": 66,
+      "attended": 129,
+      "attendanceStatus": "minimum",
+      "attendanceRate": 0.3739130434782609,
+      "roster": "Άλλος σχολικός κατάλογος",
+      "box": {
+        "mean": 82.5152,
+        "med": 94.0,
+        "q1": 68.0,
+        "q3": 96.0,
+        "whislo": 38.0,
+        "whishi": 100.0,
+        "min": 38.0,
+        "max": 100.0,
+        "n": 66
+      },
       "restricted": false,
-      "sources": []
+      "sources": [
+        {
+          "url": "https://gym-dimos-thess.thess.sch.gr/853/",
+          "role": "applications"
+        },
+        {
+          "url": "https://gym-dimos-thess.thess.sch.gr/910/",
+          "role": "results"
+        },
+        {
+          "url": "https://gym-dimos-thess.thess.sch.gr/908/",
+          "role": "waitlist"
+        },
+        {
+          "url": "https://gym-dimos-thess.thess.sch.gr/860/",
+          "role": "waitlist"
+        },
+        {
+          "url": "https://gym-dimos-thess.thess.sch.gr/wp-content/uploads/2025/06/ΕΠΙΚΑΙΡΟΠΟΙΗΜΕΝΟΣ-ΠΙΝΑΚΑΣ-ΕΠΙΛΑΧΟΝΤΩΝ.pdf",
+          "role": "attendance"
+        }
+      ]
     },
     {
       "school": "Γυμνάσιο Κοζάνης",
@@ -193,7 +224,7 @@ window.admissions = {
           "role": "waitlist"
         },
         {
-          "url": "https://gym-dimos-xanth.xan.sch.gr/wp-content/uploads/2025/05/ΕΠΙΛΑΧΟΝΤΕΣresults_1747655602902-1.pdf",
+          "url": "https://gym-dimos-xanth.xan.sch.gr/wp-content/uploads/2025/05/ΕΠΙΛΑΧΟΝΤΕΣ-23-5-2025-results_1748108839722.pdf",
           "role": "attendance"
         }
       ]

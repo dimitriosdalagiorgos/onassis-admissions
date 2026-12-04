@@ -1,0 +1,24 @@
+.control-grid .staffing-school-filter { flex-basis: 280px; }
+.staffing-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+  margin-block: 14px 10px;
+}
+.staffing-total {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 0;
+  padding: 14px 16px;
+}
+.staffing-total dd { margin: 0; font-size: 1.65rem; font-weight: 720; }
+.staffing-total dt { color: var(--muted); font-size: .9rem; }
+.staffing-table { min-width: 700px; }
+.staffing-table th { text-align: left; }
+.staffing-table tbody th { background: transparent; position: static; }
+.staffing-value { min-width: 115px; white-space: normal; }
+.staffing-bar { display: block; height: 5px; background: var(--accent); border-radius: 3px; margin-top: 3px; }
+.staffing-unavailable { color: var(--muted); font-size: .82rem; }
+.staffing-table td, .staffing-table th { vertical-align: middle; }
+.masthead [aria-current="page"] { text-decoration: underline; }

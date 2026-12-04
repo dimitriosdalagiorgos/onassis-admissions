@@ -2,6 +2,16 @@
 
 const { rows, phases } = window.admissions;
 const filters = Object.fromEntries(["level", "year", "phase", "grade", "school"].map(id => [id, document.getElementById(id)]));
+const highlight = document.getElementById("highlight");
+const charts = document.getElementById("charts");
+const layoutButtons = [...document.querySelectorAll("[data-layout]")];
+const schoolYears = [...new Set(rows.map(row => row.year))].sort();
+const firstYearBySchool = new Map();
+for (const year of schoolYears) {
+  for (const row of rows) {
+    if (row.year === year && !firstYearBySchool.has(row.code)) firstYearBySchool.set(row.code, year);
+  }
+}
 const integer = new Intl.NumberFormat("el-GR");
 const decimal = new Intl.NumberFormat("el-GR", { maximumFractionDigits: 2 });
 const percent = new Intl.NumberFormat("el-GR", { style: "percent", maximumFractionDigits: 1 });
@@ -13,6 +23,7 @@ tip.setAttribute("role", "tooltip");
 tip.hidden = true;
 document.body.append(tip);
 let view = "scores";
+let layout = "years";
 
 function node(tag, label, className) {
   const element = document.createElement(tag);
@@ -39,6 +50,18 @@ function updateSchools() {
     filters.school.add(new Option(school, code));
   }
   if (choices.has(previous)) filters.school.value = previous;
+  const previousHighlight = highlight.value;
+  const highlightChoices = new Map(rows.filter(r => (filters.level.value === "all" || r.level === filters.level.value)
+    && (filters.school.value === "all" || r.code === filters.school.value)).map(r => [r.code, r.school]));
+  highlight.replaceChildren(new Option("Καμία επισήμανση", ""));
+  for (const [code, school] of [...highlightChoices].sort((a, b) => collator.compare(a[1], b[1]))) {
+    highlight.add(new Option(school, code));
+  }
+  if (highlightChoices.has(previousHighlight)) highlight.value = previousHighlight;
+}
+
+function isHighlighted(row) {
+  return row.code === highlight.value;
 }
 
 function amount(value, fmt = integer, qualified = false) {
@@ -50,7 +73,7 @@ function detailsFor(row) {
     const minimum = row.attendanceStatus === "minimum";
     return [["Αιτήσεις", amount(row.applications)], ["Εξετασθέντες", amount(row.attended, integer, minimum)],
       ["Συμμετοχή", amount(row.attendanceRate, percent, minimum)], ["Επιτυχόντες", amount(row.winners)],
-      ["Τεκμηρίωση", minimum ? "Κατώτατο όριο" : row.attended == null ? "Μη διαθέσιμη" : "Πλήρης κάλυψη"],
+      ["Τεκμηρίωση", minimum ? "Κατώτατο όριο" : row.attended == null ? "Μη διαθέσιμη" : "Ακριβές πλήθος"],
       ["Κατάλογος αιτήσεων", row.roster || "—"]];
   }
   const box = row.box;
@@ -96,34 +119,82 @@ function schoolLabel(row) {
   return row.phase === "main" ? school : `${school} · ${row.grade}`;
 }
 
-function drawChart(year, selected, maximum) {
-  const panel = node("section", undefined, "chart");
-  panel.append(node("h3", year));
-  if (!selected.length) {
-    panel.append(node("p", "Δεν υπάρχουν διαθέσιμα στοιχεία για αυτό το φίλτρο.", "empty"));
-    return panel;
-  }
-  const axis = node("div", undefined, "axis");
-  axis.append(node("span", view === "scores" ? "Βαθμός /100" : "Μαθητές"));
-  const labels = node("div", undefined, "axis-inner");
+function axisLabels(maximum) {
+  const labels = node("div", undefined, "axis-labels");
+  labels.setAttribute("aria-hidden", "true");
   for (let step = 0; step <= 4; step++) labels.append(node("span", amount(Math.round(maximum * step / 4))));
-  axis.append(labels);
+  return labels;
+}
+
+function hasMarks(row) {
+  return Boolean(row && (view === "scores" ? row.box : row.applications !== null || row.attended !== null));
+}
+
+function plotCell(group, year, maximum) {
+  const row = group.records.get(year);
+  if (!hasMarks(row)) {
+    let message = "Χωρίς διαθέσιμα στοιχεία";
+    if (year < firstYearBySchool.get(group.school.code)) message = "Εκτός δικτύου το έτος αυτό";
+    else if (view === "scores" && row?.restricted) message = "Μικρή ομάδα";
+    return node("span", message, "plot-missing");
+  }
+  const button = node("button", undefined, "track");
+  button.type = "button";
+  if (view === "scores") {
+    const b = row.box;
+    button.append(mark("whisker", b.whislo, b.whishi), mark("cap", b.whislo), mark("cap", b.whishi),
+      mark("box", b.q1, b.q3), mark("median", b.med));
+  } else {
+    if (row.applications != null) button.append(mark("applications-bar", 0, 100 * row.applications / maximum));
+    if (row.attended != null) button.append(mark(`attendance-bar ${row.attendanceStatus}`, 0, 100 * row.attended / maximum));
+  }
+  attachDetails(button, `${row.school} · ${row.year} · ${row.grade}`, detailsFor(row));
+  return button;
+}
+
+function groupBySchool(records) {
+  const groups = new Map();
+  for (const row of records) {
+    const key = `${row.code}:${row.grade}`;
+    if (!groups.has(key)) groups.set(key, { school: row, records: new Map() });
+    groups.get(key).records.set(row.year, row);
+  }
+  return [...groups.values()].sort((a, b) => firstYearBySchool.get(a.school.code)
+    .localeCompare(firstYearBySchool.get(b.school.code))
+    || collator.compare(schoolLabel(a.school), schoolLabel(b.school)));
+}
+
+function yearComparison(groups, years, maximum) {
+  const panel = node("div", undefined, "chart year-comparison");
+  panel.style.setProperty("--year-count", years.length);
+  const header = node("div", undefined, "comparison-heading");
+  header.append(node("span", "Σχολείο", "chart-key"));
+  for (const year of years) {
+    const column = node("div");
+    column.append(node("h3", year), axisLabels(maximum));
+    header.append(column);
+  }
+  panel.append(header);
+  for (const group of groups) {
+    const line = node("div", undefined, `comparison-row${isHighlighted(group.school) ? " highlighted" : ""}`);
+    line.dataset.school = group.school.code;
+    line.append(node("div", schoolLabel(group.school), "mark-label"));
+    for (const year of years) line.append(plotCell(group, year, maximum));
+    panel.append(line);
+  }
+  return panel;
+}
+
+function schoolComparison(group, years, maximum) {
+  const panel = node("section", undefined, `chart school-comparison${isHighlighted(group.school) ? " highlighted" : ""}`);
+  panel.dataset.school = group.school.code;
+  panel.append(node("h3", schoolLabel(group.school)));
+  const axis = node("div", undefined, "school-year-row");
+  axis.append(node("span", "Έτος", "chart-key"), axisLabels(maximum));
   panel.append(axis);
-  for (const row of selected) {
-    const line = node("div", undefined, `mark-row${row.kozani ? " kozani" : ""}`);
-    line.append(node("div", schoolLabel(row), "mark-label"));
-    const button = node("button", undefined, "track");
-    button.type = "button";
-    if (view === "scores") {
-      const b = row.box;
-      button.append(mark("whisker", b.whislo, b.whishi), mark("cap", b.whislo), mark("cap", b.whishi),
-        mark("box", b.q1, b.q3), mark("median", b.med));
-    } else {
-      if (row.applications != null) button.append(mark("applications-bar", 0, 100 * row.applications / maximum));
-      if (row.attended != null) button.append(mark(`attendance-bar ${row.attendanceStatus}`, 0, 100 * row.attended / maximum));
-    }
-    attachDetails(button, `${row.school} · ${row.year} · ${row.grade}`, detailsFor(row));
-    line.append(button);
+  for (const year of years) {
+    const line = node("div", undefined, "school-year-row");
+    line.append(node("span", year, "mark-label"), plotCell(group, year, maximum));
     panel.append(line);
   }
   return panel;
@@ -148,20 +219,33 @@ function render() {
   hideDetails();
   document.getElementById("grade-filter").hidden = filters.phase.value === "main";
   updateSchools();
-  const visible = rows.filter(r => matching(r)).sort((a, b) => collator.compare(a.school, b.school)
+  if (layout === "highlighted" && !highlight.value) layout = "years";
+  for (const button of layoutButtons) {
+    button.hidden = button.dataset.layout === "highlighted" && !highlight.value;
+    button.setAttribute("aria-pressed", String(button.dataset.layout === layout));
+  }
+  const visible = rows.filter(r => matching(r) && (layout !== "highlighted" || isHighlighted(r))).sort((a, b) => collator.compare(a.school, b.school)
     || a.year.localeCompare(b.year) || collator.compare(a.grade, b.grade));
-  const chartable = visible.filter(r => view === "scores" ? r.box : r.applications !== null || r.attended !== null);
+  const chartable = visible.filter(hasMarks);
   const maximum = view === "scores" ? 100 : Math.max(4, Math.ceil(Math.max(0, ...chartable.map(
     r => Math.max(r.applications ?? 0, r.attended ?? 0))) / 4) * 4);
-  const years = filters.year.value === "all" ? ["2025–26", "2026–27"] : [filters.year.value];
-  document.getElementById("charts").replaceChildren(...years.map(year => drawChart(year, chartable.filter(r => r.year === year), maximum)));
+  const years = filters.year.value === "all" ? schoolYears : [filters.year.value];
+  const groups = groupBySchool(visible);
+  charts.className = layout === "schools" ? "chart-grid school-grid" : "chart-grid";
+  if (!groups.length) {
+    charts.replaceChildren(node("p", "Δεν υπάρχουν διαθέσιμα στοιχεία για αυτά τα φίλτρα.", "chart empty"));
+  } else if (layout === "years") {
+    charts.replaceChildren(yearComparison(groups, years, maximum));
+  } else {
+    charts.replaceChildren(...groups.map(group => schoolComparison(group, years, maximum)));
+  }
   document.getElementById("chart-note").textContent = view === "scores"
-    ? `${phases[filters.phase.value]}. Πέρασε τον δείκτη πάνω από ένα διάγραμμα ή επίλεξέ το με Tab για να δεις τις τιμές.`
-    : `${phases[filters.phase.value]}. Ανοιχτόχρωμη μπάρα για τις αιτήσεις, πράσινη για τη συμμετοχή. Η διακεκομμένη άκρη δηλώνει κατώτατο όριο.`;
+    ? `${phases[filters.phase.value]} · Βαθμός /100. Πέρασε τον δείκτη πάνω από ένα διάγραμμα ή επίλεξέ το με Tab για να δεις τις τιμές.`
+    : `${phases[filters.phase.value]} · Πλήθος μαθητών. Ανοιχτόχρωμη μπάρα για τις αιτήσεις, πράσινη για τη συμμετοχή. Η διακεκομμένη άκρη δηλώνει κατώτατο όριο.`;
   document.getElementById("coverage").textContent = `${amount(visible.length)} εγγραφές σχολείου, έτους και τάξης. ${amount(chartable.length)} εμφανίζονται στο διάγραμμα.`;
   const body = document.getElementById("results-body");
   body.replaceChildren(...visible.map(row => {
-    const tr = node("tr", undefined, row.kozani ? "kozani" : undefined);
+    const tr = node("tr", undefined, isHighlighted(row) ? "highlighted" : undefined);
     const heading = node("th", row.school);
     heading.scope = "row";
     tr.append(heading, node("td", row.year), node("td", row.grade));
@@ -186,6 +270,13 @@ function render() {
 }
 
 for (const control of Object.values(filters)) control.addEventListener("change", render);
+highlight.addEventListener("change", render);
+for (const button of layoutButtons) {
+  button.addEventListener("click", () => {
+    layout = button.dataset.layout;
+    render();
+  });
+}
 for (const button of document.querySelectorAll("[data-view]")) {
   button.addEventListener("click", () => {
     view = button.dataset.view;

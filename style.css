@@ -32,23 +32,32 @@ p { margin: .55rem 0 0; }
 .intro > p:last-child { color: var(--muted); font-size: 1.08rem; max-width: 48rem; }
 .control-grid { display: flex; flex-wrap: wrap; gap: 1rem; background: var(--panel); border: 1px solid var(--line); padding: 16px 18px; border-radius: 12px; }
 .control-grid label { flex: 1 1 130px; font-size: .84rem; font-weight: 680; }
-.control-grid label:last-child { flex-basis: 185px; }
+.control-grid label:has(#school), .control-grid label:has(#highlight) { flex-basis: 185px; }
 select { display: block; width: 100%; margin-top: 5px; background: #fff; padding: 8px; border-radius: 7px; border: 1px solid #aebfba; min-height: 43px; }
 .section-head { margin-top: 35px; display: flex; align-items: center; justify-content: space-between; gap: .8rem 1rem; flex-wrap: wrap; }
 .switch { display: flex; flex-wrap: wrap; gap: 4px; background: #deebe6; padding: 4px; border-radius: 8px; }
 .switch button { cursor: pointer; border: 0; background: transparent; padding: 7px 12px; border-radius: 5px; font-size: .9rem; font-weight: 650; }
 .switch button[aria-pressed="true"] { color: #fff; background: var(--accent); }
+.layout-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .65rem; margin-top: .9rem; }
+.layout-controls > span { color: var(--muted); font-size: .84rem; font-weight: 680; }
 .chart-note, .coverage { font-size: .88rem; color: var(--muted); }
-.chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 14px; margin-top: .9rem; }
+.chart-grid { display: grid; gap: 14px; margin-top: .9rem; }
+.school-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
 .chart { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 17px 18px 20px; min-width: 0; }
-.chart h3 { margin-bottom: 14px; }
-.axis, .mark-row { display: grid; grid-template-columns: minmax(110px, 31%) minmax(0, 1fr); column-gap: 13px; align-items: center; }
-.axis { color: var(--muted); font-size: .72rem; }
-.axis-inner { display: flex; justify-content: space-between; }
-.mark-row { min-height: 37px; padding: 2px 6px; border-radius: 5px; }
-.mark-row.kozani, tr.kozani { background: #e5f3ee; }
-.mark-label { font-size: .85rem; line-height: 1.16; }
-.kozani .mark-label { font-weight: 730; color: #005348; }
+.chart h3 { margin-bottom: 10px; }
+.comparison-heading, .comparison-row, .school-year-row { display: grid; gap: 0 clamp(8px, 2vw, 24px); align-items: center; padding-inline: 8px; }
+.comparison-heading, .comparison-row { grid-template-columns: minmax(84px, 20%) repeat(var(--year-count), minmax(0, 1fr)); }
+.comparison-heading { align-items: end; padding-bottom: 7px; }
+.comparison-row, .school-year-row { min-height: 37px; padding-block: 4px; }
+.comparison-row + .comparison-row, .school-year-row + .school-year-row { border-top: 1px solid #e6edeb; }
+.school-year-row { grid-template-columns: 82px minmax(0, 1fr); }
+.axis-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
+.chart-key, .plot-missing { color: var(--muted); font-size: .76rem; line-height: 1.2; }
+.plot-missing { padding-block: 4px; }
+.comparison-row.highlighted, tr.highlighted { background: #e5f3ee; }
+.school-comparison.highlighted { border-color: #57a58f; background: #f0faf6; }
+.mark-label { font-size: .85rem; line-height: 1.16; overflow-wrap: anywhere; }
+.highlighted .mark-label { font-weight: 730; color: #005348; }
 .track {
   display: block; position: relative; width: 100%; min-height: 29px; padding: 0; border: 0; border-radius: 0;
   background: repeating-linear-gradient(to right, #dce8e4 0 1px, transparent 1px 25%);
@@ -59,8 +68,8 @@ select { display: block; width: 100%; margin-top: 5px; background: #fff; padding
 .cap, .median { width: 2px; top: 9px; height: 11px; background: #354f4d; transform: translateX(-50%); }
 .box { top: 6px; height: 17px; min-width: 2px; background: #9dcac2; border: 1px solid #487e75; border-radius: 3px; }
 .median { top: 6px; height: 17px; }
-.kozani .box { border-color: #00574a; background: #55b59f; }
-.kozani .median { background: #00493f; }
+.highlighted .box { border-color: #00574a; background: #55b59f; }
+.highlighted .median { background: #00493f; }
 .applications-bar, .attendance-bar { left: 0; border-radius: 0 3px 3px 0; }
 .applications-bar { top: 5px; height: 18px; background: #d8e4df; }
 .attendance-bar { top: 8px; height: 12px; background: #087c68; }
@@ -86,6 +95,13 @@ td.sources a { display: inline-block; margin-right: .55rem; font-size: .79rem; }
   .shell { width: calc(100% - 28px); }
   .masthead .shell { flex-wrap: wrap; padding-block: .62rem; gap: .2rem .8rem; }
   .intro { margin-top: 32px; }
+  .control-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; padding: 12px; }
+  .control-grid label:has(#phase) { grid-column: 1 / -1; }
+  .control-grid select { min-width: 0; font-size: .81rem; }
+  .section-head { margin-top: 24px; }
+  .switch button { padding-inline: 8px; font-size: .82rem; }
   .chart { padding: 14px 10px; }
-  .axis, .mark-row { column-gap: 7px; }
+  .comparison-heading, .comparison-row, .school-year-row { padding-inline: 2px; }
+  .comparison-heading h3 { font-size: 1rem; }
+  .year-comparison .axis-labels span:nth-child(even) { display: none; }
 }

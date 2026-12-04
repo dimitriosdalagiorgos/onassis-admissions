@@ -465,7 +465,7 @@ window.admissions = {
       "attended": 44,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.17120622568093385,
-      "roster": "Τ.Α.Π. · έως την εξέταση",
+      "roster": "Τ.Α.Π. · έως την εξέταση · κλήρωση 257/257",
       "box": {
         "mean": 78.2727,
         "med": 90.0,
@@ -479,6 +479,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "https://blogs.sch.gr/7gymaiga/enimerosi/anakoinoseis-nea/",
           "role": "applications"
@@ -506,7 +510,7 @@ window.admissions = {
       "attended": 302,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.7006960556844548,
-      "roster": "Άλλος σχολικός κατάλογος",
+      "roster": "Άλλος σχολικός κατάλογος · κλήρωση 431/431",
       "box": {
         "mean": 85.8,
         "med": 86.0,
@@ -520,6 +524,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "https://3gym-acharn.att.sch.gr/%cf%80%ce%b9%ce%bd%ce%b1%ce%ba%ce%b1%cf%83-%ce%b5%ce%bd%cf%84%ce%bf%cf%80%ce%bf%ce%b9%ce%bf%cf%84%ce%b7%cf%84%ce%b1%cf%83-%ce%bc%ce%b5%cf%84%ce%b1-%cf%84%ce%b9%cf%83-%ce%b5%ce%bd%cf%83%cf%84%ce%b1/%cf%80%ce%b9%ce%bd%ce%b1%ce%ba%ce%b1%cf%83-%ce%b5%ce%bd%cf%84%ce%bf%cf%80%ce%bf%ce%b9%ce%bf%cf%84%ce%b7%cf%84%ce%b1%cf%83-%ce%bc%ce%b5%cf%84%ce%b1-%ce%b1%cf%80%ce%bf-%ce%b5%ce%bd%cf%83%cf%84%ce%b1/",
           "role": "applications"
@@ -551,7 +559,7 @@ window.admissions = {
       "attended": 115,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.5133928571428571,
-      "roster": "Άλλος σχολικός κατάλογος",
+      "roster": "Άλλος σχολικός κατάλογος · κλήρωση 223/224",
       "box": {
         "mean": 67.575,
         "med": 69.0,
@@ -565,6 +573,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "https://9gym-irakl.ira.sch.gr/school_candidates_1775671526626/",
           "role": "applications"
@@ -596,7 +608,7 @@ window.admissions = {
       "attended": 206,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.555256064690027,
-      "roster": "Άλλος σχολικός κατάλογος",
+      "roster": "Άλλος σχολικός κατάλογος · κλήρωση 371/371",
       "box": {
         "mean": 71.8788,
         "med": 74.0,
@@ -610,6 +622,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "https://gym-dimos-thess.thess.sch.gr/1514/school_candidates_1775228684326/",
           "role": "applications"
@@ -641,7 +657,7 @@ window.admissions = {
       "attended": 163,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.9106145251396648,
-      "roster": "Τ.Α.Π. · έως την εξέταση",
+      "roster": "Τ.Α.Π. · έως την εξέταση · κλήρωση 179/179",
       "box": {
         "mean": 79.7576,
         "med": 79.0,
@@ -655,6 +671,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "https://blogs.sch.gr/gymdimoskoz/category/anakoinoseis/page/2/",
           "role": "applications"
@@ -686,7 +706,7 @@ window.admissions = {
       "attended": 88,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.19954648526077098,
-      "roster": "Τ.Α.Π. · έως την εξέταση",
+      "roster": "Τ.Α.Π. · έως την εξέταση · κλήρωση 441/441",
       "box": {
         "mean": 85.6364,
         "med": 87.0,
@@ -700,6 +720,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "https://52gym-athin.att.sch.gr/?attachment_id=3364",
           "role": "applications"
@@ -727,7 +751,7 @@ window.admissions = {
       "attended": 161,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.9252873563218391,
-      "roster": "Τ.Α.Π. · έως την εξέταση",
+      "roster": "Τ.Α.Π. · έως την εξέταση · κλήρωση 174/174",
       "box": {
         "mean": 69.0,
         "med": 72.0,
@@ -741,6 +765,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "https://gym-dimos-xanth.xan.sch.gr/dimos-gymnasio-xanthis/arithmos-proteraiotitas-ypopsifion-gymnasiou/",
           "role": "applications"
@@ -772,7 +800,7 @@ window.admissions = {
       "attended": 219,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.4415322580645161,
-      "roster": "Άλλος σχολικός κατάλογος",
+      "roster": "Άλλος σχολικός κατάλογος · κλήρωση 496/496",
       "box": {
         "mean": 79.2273,
         "med": 90.0,
@@ -786,6 +814,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "https://blogs.sch.gr/5gymperi/?s=%CF%85%CF%80%CE%BF%CF%88%CE%B7%CF%86%CE%AF%CF%89%CE%BD",
           "role": "applications"
@@ -817,7 +849,7 @@ window.admissions = {
       "attended": 52,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.8253968253968254,
-      "roster": "Τ.Α.Π. · έως την εξέταση",
+      "roster": "Τ.Α.Π. · έως την εξέταση · κλήρωση 63/63",
       "box": {
         "mean": 66.4615,
         "med": 68.0,
@@ -831,6 +863,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "http://2gym-pyrgou.ilei.sch.gr/2-uncategorised/960-katastasi-me-arithmoys-proteraiotitas-ypopsifion-se-periptosi-isovathmias-stis-eksetaseis-dim-o-s",
           "role": "applications"
@@ -858,7 +894,7 @@ window.admissions = {
       "attended": 109,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.9478260869565217,
-      "roster": "Τ.Α.Π. · έως την εξέταση",
+      "roster": "Τ.Α.Π. · έως την εξέταση · κλήρωση 115/115",
       "box": {
         "mean": 69.25,
         "med": 70.0,
@@ -872,6 +908,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "https://1gym-rodou.dod.sch.gr/%cf%80%ce%af%ce%bd%ce%b1%ce%ba%ce%b1%cf%82-%cf%85%cf%80%ce%bf%cf%88%ce%b7%cf%86%ce%af%cf%89%ce%bd-%ce%b4%ce%b7%ce%bc-%cf%89-%cf%83-%ce%bc%ce%b5-%cf%84%ce%bf%ce%bd-%ce%b1%cf%81%ce%b9%ce%b8%ce%bc%cf%8c/candidates_1777104891211-teliko/",
           "role": "applications"
@@ -903,7 +943,7 @@ window.admissions = {
       "attended": 80,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.7843137254901961,
-      "roster": "Τ.Α.Π. · διαθέσιμη ανάρτηση μετά την εξέταση",
+      "roster": "Τ.Α.Π. · διαθέσιμη ανάρτηση μετά την εξέταση · κλήρωση 102/102",
       "box": {
         "mean": 71.075,
         "med": 72.0,
@@ -917,6 +957,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "http://3lyk-aigal.att.sch.gr/",
           "role": "applications"
@@ -944,7 +988,7 @@ window.admissions = {
       "attended": 110,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.7051282051282052,
-      "roster": "Τ.Α.Π. · έως την εξέταση",
+      "roster": "Τ.Α.Π. · έως την εξέταση · κλήρωση 156/156",
       "box": {
         "mean": 72.6,
         "med": 74.0,
@@ -958,6 +1002,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "https://7lyk-acharn.att.sch.gr/news/885-ar-proter26",
           "role": "applications"
@@ -1003,7 +1051,7 @@ window.admissions = {
       "attended": 83,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.6859504132231405,
-      "roster": "Άλλος σχολικός κατάλογος",
+      "roster": "Άλλος σχολικός κατάλογος · κλήρωση 121/121",
       "box": {
         "mean": 70.6364,
         "med": 74.0,
@@ -1017,6 +1065,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "https://lyk-dimos-thess.thess.sch.gr/archives/613/%cf%85%cf%80%ce%bf%cf%88%ce%ae%cf%86%ce%b9%ce%bf%ce%b9-%ce%bc%ce%b1%ce%b8%ce%b7%cf%84%ce%ad%cf%82%cf%84%cf%81%ce%b9%ce%b5%cf%82-%ce%b3%ce%b9%ce%b1-%cf%84%ce%bf-%ce%b4%ce%b7%ce%bc%cf%8c%cf%83%ce%b9",
           "role": "applications"
@@ -1052,7 +1104,7 @@ window.admissions = {
       "attended": 97,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.8016528925619835,
-      "roster": "Άλλος σχολικός κατάλογος",
+      "roster": "Άλλος σχολικός κατάλογος · κλήρωση 121/121",
       "box": {
         "mean": 67.7938,
         "med": 66.0,
@@ -1066,6 +1118,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "https://lyk-dimos-kozan.koz.sch.gr/?p=1243",
           "role": "applications"
@@ -1093,7 +1149,7 @@ window.admissions = {
       "attended": 118,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.7763157894736842,
-      "roster": "Τ.Α.Π. · έως την εξέταση",
+      "roster": "Τ.Α.Π. · έως την εξέταση · κλήρωση 152/152",
       "box": {
         "mean": 73.25,
         "med": 74.0,
@@ -1107,6 +1163,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "https://52lyk-athin.att.sch.gr/newsite/%ce%b1%cf%81%ce%b9%ce%b8%ce%bc%ce%bf%cf%83-%cf%80%cf%81%ce%bf%cf%84%ce%b5%cf%81%ce%b1%ce%b9%ce%bf%cf%84%ce%b7%cf%84%ce%b1%cf%83-2026-candidates_1777044635686/",
           "role": "applications"
@@ -1138,7 +1198,7 @@ window.admissions = {
       "attended": 102,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.8429752066115702,
-      "roster": "Τ.Α.Π. · έως την εξέταση",
+      "roster": "Τ.Α.Π. · έως την εξέταση · κλήρωση 121/121",
       "box": {
         "mean": 63.6667,
         "med": 64.0,
@@ -1152,6 +1212,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "https://blogs.sch.gr/2lykxant/",
           "role": "applications"
@@ -1179,7 +1243,7 @@ window.admissions = {
       "attended": 151,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.755,
-      "roster": "Άλλος σχολικός κατάλογος",
+      "roster": "Άλλος σχολικός κατάλογος · κλήρωση 200/200",
       "box": {
         "mean": 71.8409,
         "med": 76.0,
@@ -1193,6 +1257,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "https://lyk-dimos-perist.att.sch.gr/%ce%b1%ce%bd%ce%ac%cf%81%cf%84%ce%b7%cf%83%ce%b7-%cf%80%ce%b9%ce%bd%ce%ac%ce%ba%cf%89%ce%bd-%cf%85%cf%80%ce%bf%cf%88%ce%b7%cf%86%ce%af%cf%89%ce%bd/school_candidates_1775136252403/",
           "role": "applications"
@@ -1224,7 +1292,7 @@ window.admissions = {
       "attended": 51,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.9444444444444444,
-      "roster": "Τ.Α.Π. · έως την εξέταση",
+      "roster": "Τ.Α.Π. · έως την εξέταση · κλήρωση 54/54",
       "box": {
         "mean": 65.098,
         "med": 66.0,
@@ -1238,6 +1306,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "https://lyk-dimos-pyrgou.ilei.sch.gr/?attachment_id=2717",
           "role": "applications"
@@ -1265,7 +1337,7 @@ window.admissions = {
       "attended": 81,
       "attendanceStatus": "minimum",
       "attendanceRate": 0.8617021276595744,
-      "roster": "Τ.Α.Π. · έως την εξέταση",
+      "roster": "Τ.Α.Π. · έως την εξέταση · κλήρωση 94/94",
       "box": {
         "mean": 64.1975,
         "med": 66.0,
@@ -1279,6 +1351,10 @@ window.admissions = {
       },
       "restricted": false,
       "sources": [
+        {
+          "url": "https://depps.minedu.gov.gr/αριθμοί-προτεραιότητας-για-την-άρση-ι/",
+          "role": "lottery"
+        },
         {
           "url": "https://lyk-dimos-rodou.dod.sch.gr/?attachment_id=7719",
           "role": "applications"

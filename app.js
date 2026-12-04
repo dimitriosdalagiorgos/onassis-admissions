@@ -130,7 +130,7 @@ function drawChart(year, selected, maximum) {
 }
 
 function addSourceLinks(cell, row) {
-  const labels = { applications: "Αιτήσεις", results: "Επιτυχόντες", waitlist: "Επιλαχόντες", attendance: "Συμμετοχή" };
+  const labels = { applications: "Αιτήσεις", results: "Επιτυχόντες", waitlist: "Επιλαχόντες", attendance: "Συμμετοχή", lottery: "Κλήρωση ΔΕΠΠΣ" };
   const shown = new Map();
   for (const source of row.sources) {
     const n = (shown.get(source.role) ?? 0) + 1;

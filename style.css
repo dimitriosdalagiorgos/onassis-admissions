@@ -32,7 +32,7 @@ p { margin: .55rem 0 0; }
 .intro > p:last-child { color: var(--muted); font-size: 1.08rem; max-width: 48rem; }
 .control-grid { display: flex; flex-wrap: wrap; gap: 1rem; background: var(--panel); border: 1px solid var(--line); padding: 16px 18px; border-radius: 12px; }
 .control-grid label { flex: 1 1 130px; font-size: .84rem; font-weight: 680; }
-.control-grid label:has(#school), .control-grid label:has(#highlight) { flex-basis: 185px; }
+.control-grid label:has(#school) { flex-basis: 185px; }
 select { display: block; width: 100%; margin-top: 5px; background: #fff; padding: 8px; border-radius: 7px; border: 1px solid #aebfba; min-height: 43px; }
 .section-head { margin-top: 35px; display: flex; align-items: center; justify-content: space-between; gap: .8rem 1rem; flex-wrap: wrap; }
 .switch { display: flex; flex-wrap: wrap; gap: 4px; background: #deebe6; padding: 4px; border-radius: 8px; }
@@ -54,10 +54,35 @@ select { display: block; width: 100%; margin-top: 5px; background: #fff; padding
 .axis-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
 .chart-key, .plot-missing { color: var(--muted); font-size: .76rem; line-height: 1.2; }
 .plot-missing { padding-block: 4px; }
+.year-comparison .comparison-row, .school-comparison { cursor: pointer; }
+.year-comparison .comparison-row:hover, .school-comparison:hover { background: #f1f8f5; }
 .comparison-row.highlighted, tr.highlighted { background: #e5f3ee; }
+.year-comparison .comparison-row.highlighted { box-shadow: inset 4px 0 var(--accent); }
 .school-comparison.highlighted { border-color: #57a58f; background: #f0faf6; }
 .mark-label { font-size: .85rem; line-height: 1.16; overflow-wrap: anywhere; }
 .highlighted .mark-label { font-weight: 730; color: #005348; }
+.school-toggle { display: block; width: 100%; padding: 4px 0; border: 0; background: none; text-align: left; cursor: pointer; text-decoration: underline dotted #8fb3aa; text-underline-offset: .22em; }
+.school-toggle::after { content: " ▸"; color: var(--accent); }
+.school-toggle[aria-expanded="true"]::after { content: " ▾"; }
+.school-toggle:hover { color: var(--accent); text-decoration-style: solid; }
+h3 .school-toggle { font: inherit; letter-spacing: inherit; }
+.school-grid { grid-auto-flow: row dense; }
+.school-detail { grid-column: 1 / -1; margin: 8px 0 12px; padding: 18px 20px 20px; background: #fff; border: 2px solid #57a58f; border-radius: 12px; box-shadow: 0 8px 22px #132f3518; cursor: auto; }
+.year-comparison .school-detail { margin-inline: -8px; }
+.school-detail:focus { outline: none; }
+.detail-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.detail-kicker { margin: 0 0 .2rem; color: var(--accent); font-size: .82rem; font-weight: 680; }
+.detail-close { flex: none; cursor: pointer; border: 1px solid #aebfba; background: #fff; border-radius: 7px; padding: 6px 11px; font-size: .85rem; font-weight: 650; }
+.detail-close:hover { background: var(--accent-light); }
+.detail-note { font-size: .84rem; color: var(--muted); }
+.detail-plots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 12px 28px; margin-top: 14px; }
+.detail-plot h4 { margin: 0 0 6px; font-size: .95rem; }
+.detail-plot .school-year-row { grid-template-columns: 96px minmax(0, 1fr); padding-inline: 0; }
+.detail-table table { min-width: 860px; font-size: .85rem; }
+.detail-table th, .detail-table td { padding: .5rem .6rem; }
+.change { display: block; color: var(--muted); font-size: .74rem; }
+.table-school { padding: 0; border: 0; background: none; font-weight: inherit; text-align: left; cursor: pointer; text-decoration: underline dotted #8fb3aa; text-underline-offset: .22em; }
+.table-school:hover { color: var(--accent); }
 .track {
   display: block; position: relative; width: 100%; min-height: 29px; padding: 0; border: 0; border-radius: 0;
   background: repeating-linear-gradient(to right, #dce8e4 0 1px, transparent 1px 25%);
@@ -105,3 +130,4 @@ td.sources a { display: inline-block; margin-right: .55rem; font-size: .79rem; }
   .comparison-heading h3 { font-size: 1rem; }
   .year-comparison .axis-labels span:nth-child(even) { display: none; }
 }
+.detail-table th[scope="row"], .detail-table td.number { white-space: nowrap; }

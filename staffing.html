@@ -6,9 +6,9 @@
   <meta name="description" content="Στελέχωση των Δημόσιων Ωνάσειων Σχολείων ανά σχολείο και σχολικό έτος.">
   <title>Στελέχωση στα Δημόσια Ωνάσεια Σχολεία</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="staffing.css">
-  <script defer src="staffing-data.js"></script>
-  <script defer src="staffing.js"></script>
+  <link rel="stylesheet" href="staffing.css?v=infographic">
+  <script defer src="staffing-data.js?v=infographic"></script>
+  <script defer src="staffing.js?v=infographic"></script>
 </head>
 <body>
   <header class="masthead">
@@ -17,32 +17,32 @@
       <nav aria-label="Πλοήγηση"><a href="./">Εισαγωγές</a><a href="staffing.html" aria-current="page">Στελέχωση</a><a href="#sources">Πηγές</a></nav>
     </div>
   </header>
-  <main class="shell">
-    <section class="intro">
-      <h1>Στελέχωση στα Ωνάσεια</h1>
-      <p>Διετής και τετραετής θητεία, αποσπάσεις και τοποθετήσεις αναπληρωτών ανά σχολείο και έτος.</p>
+  <main>
+    <header class="staffing-hero">
+      <div class="shell"><h1>Ποιοι στελεχώνουν τα Ωνάσεια;</h1><p id="staffing-date"></p></div>
+    </header>
+    <div class="shell staffing-panels">
+    <section class="staffing-panel" aria-labelledby="network-title">
+      <h2 id="network-title">Μόνιμοι και αναπληρωτές</h2>
+      <p id="staffing-network-summary" class="staffing-muted"></p>
+      <div id="staffing-network-mix"></div>
+      <ul class="staffing-counts" id="staffing-counts"></ul>
+      <dl class="staffing-comparison" id="staffing-comparison"></dl>
+      <p class="staffing-muted">Οι ανακλήσεις αφαιρούνται από τις δημοσιευμένες τοποθετήσεις αναπληρωτών. Η κάλυψη των τελικών πράξεων απόσπασης είναι μερική. Η πραγματική υπηρεσία παραμένει μη διαθέσιμη.</p>
     </section>
-    <div class="control-grid">
-      <label>Σχολικό έτος<select id="staffing-year"></select></label>
-      <label>Βαθμίδα<select id="staffing-level"><option value="">Όλες</option><option>Γυμνάσιο</option><option>Λύκειο</option></select></label>
-      <label class="staffing-school-filter">Σχολείο<select id="staffing-school"></select></label>
-    </div>
-    <section aria-labelledby="network-title">
-      <div class="section-head"><h2 id="network-title">Σύνολα δικτύου</h2><p id="staffing-date" class="chart-note"></p></div>
-      <div id="staffing-totals" class="staffing-totals" aria-live="polite"></div>
-      <p class="chart-note">Για θητεία και απόσπαση μετριούνται οι καταγεγραμμένες ενεργές διοικητικές τοποθετήσεις στην ημερομηνία απογραφής. Για τους αναπληρωτές μετριούνται οι δημοσιευμένες σχολικές τοποθετήσεις έως την ίδια ημερομηνία. Η ενεργή υπηρεσία τους δεν τεκμηριώνεται πλήρως.</p>
-    </section>
-    <section aria-labelledby="staffing-schools-title">
-      <div class="section-head"><h2 id="staffing-schools-title">Τοποθετήσεις ανά σχολείο</h2><p class="chart-note" id="staffing-coverage" role="status"></p></div>
-      <div class="table-wrap" tabindex="0" aria-label="Τοποθετήσεις ανά σχολείο" aria-describedby="staffing-key">
-        <table class="staffing-table">
-          <thead><tr><th scope="col">Σχολείο</th><th scope="col">Διετής θητεία</th><th scope="col">Τετραετής θητεία</th><th scope="col">Απόσπαση</th><th scope="col">Αναπληρωτές</th></tr></thead>
-          <tbody id="staffing-rows"></tbody>
-        </table>
+    <section class="staffing-panel" aria-labelledby="staffing-schools-title">
+      <h2 id="staffing-schools-title">Τετραετής θητεία και στελέχωση ανά σχολείο</h2>
+      <p id="staffing-tenure-summary"></p>
+      <div class="staffing-options">
+        <label>Βαθμίδα<select id="staffing-level"><option value="">Όλες</option><option>Γυμνάσιο</option><option>Λύκειο</option></select></label>
+        <p id="staffing-coverage" class="staffing-muted" role="status"></p>
       </div>
-      <p class="chart-note" id="staffing-key">Οι ράβδοι έχουν κοινή κλίμακα στα δύο έτη και μένουν σταθερές με τα φίλτρα. Τα μικρά πλήθη και τυχόν συμπληρωματικές τιμές αποκρύπτονται για την προστασία των εκπαιδευτικών.</p>
+      <div class="staffing-columns" aria-hidden="true"><span>Σχολείο</span><span>Πρώτες προτιμήσεις / θέση</span><span>Κάλυψη θητείας</span><span class="staffing-legend"><b>Μόνιμοι</b><span>50%</span><b>Αναπληρωτές</b></span></div>
+      <div id="staffing-regions"></div>
+      <p class="staffing-muted">Οι πρώτες προτιμήσεις μετρούν τις εγγραφές που δημοσιεύτηκαν. Το ≥ δηλώνει ελλιπή πίνακα. Η κάλυψη μετρά αντιστοιχίσεις με ενεργή τετραετή θητεία. Η γκρίζα ζώνη δείχνει το εύρος του μεριδίου αναπληρωτών, με σχολικά όρια σε βήματα 5 ποσοστιαίων μονάδων. Οι ενδείξεις «1–4» προστατεύουν τα μικρά πλήθη.</p>
+      <aside class="staffing-kozani" id="staffing-kozani" hidden></aside>
     </section>
-    <section id="sources" class="method" aria-labelledby="staffing-sources-title">
+    <section id="sources" class="staffing-panel" aria-labelledby="staffing-sources-title">
       <h2 id="staffing-sources-title">Κάλυψη και πηγές</h2>
       <p>Οι απογραφές της 2ας Δεκεμβρίου καλύπτουν 12 σχολεία το 2025–2026 και 20 το 2026–2027. Η τετραετής θητεία εφαρμόζεται από το 2026–2027. Οι διαθέσιμες τελικές πράξεις απόσπασης καλύπτουν μέρος του δικτύου. <a href="https://dedimos.minedu.gov.gr/wp-content/uploads/2025/03/FEK_18175_17-02-2025.pdf">ΦΕΚ ένταξης Β΄ 658/2025</a> · <a href="https://api.et.gr/apiFEK/2/2025/7005/pdf">ΦΕΚ δικτύου Β΄ 7005/2025</a></p>
       <ul>
@@ -51,6 +51,7 @@
         <li>Πρώτες φάσεις αναπληρωτών. <a href="https://www.minedu.gov.gr/site/62719-15-09-25-proslipseis-121-anapliroton-sta-dimosia-onaseia-sxoleia">ΥΠΑΙΘΑ 2025–2026</a> · <a href="https://www.minedu.gov.gr/site/70741-01-09-26-proslepseis-142-ekpaideutikon-deuterobathmias-ekpaideuses-os-prosorinon-anapleroton-me-schese-ergasias-idiotikou-dikaiou-orismenou-chronou-sta-demosia-onaseia-scholeia-gia-to-didaktiko-etos-2026-2027">ΥΠΑΙΘΑ 2026–2027</a></li>
       </ul>
     </section>
+    </div>
   </main>
   <noscript><p class="shell">Τα φίλτρα και οι πίνακες στελέχωσης χρειάζονται JavaScript.</p></noscript>
 </body>

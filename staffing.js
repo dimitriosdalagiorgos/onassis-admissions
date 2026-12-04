@@ -1,64 +1,155 @@
 "use strict";
 
-const snapshots = window.staffing;
-const labels = ["Διετής θητεία", "Τετραετής θητεία", "Αποσπάσεις από τελικές πράξεις", "Δημοσιευμένες τοποθετήσεις αναπληρωτών"];
-const statuses = { na: "Μη εφαρμόσιμο", hidden: "Απόκρυψη" };
-const year = document.getElementById("staffing-year");
+const { snapshots, composition, kozaniSelection } = window.staffing;
+const [latest] = snapshots;
+const oldest = snapshots.at(-1);
+const network = composition.find(row => row.region === "Δίκτυο");
+const schoolRows = composition.filter(row => row.school);
+const regions = composition.filter(row => !row.school && row.region !== "Δίκτυο");
 const level = document.getElementById("staffing-level");
-const school = document.getElementById("staffing-school");
-const formatDate = new Intl.DateTimeFormat("el-GR", { dateStyle: "long", timeZone: "UTC" });
-const scale = Math.max(1, ...snapshots.flatMap(snapshot => snapshot.schools.flatMap(row => row.counts.filter(Number.isInteger))));
+const demandScale = Math.max(1, ...composition.filter(row => Number.isInteger(row.choices))
+  .map(row => row.choices / row.places));
+const integer = new Intl.NumberFormat("el-GR");
+const decimal = new Intl.NumberFormat("el-GR", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+const percent = new Intl.NumberFormat("el-GR", { maximumFractionDigits: 1 });
+const dateFormat = new Intl.DateTimeFormat("el-GR", { dateStyle: "long", timeZone: "UTC" });
+const selectionSource = "https://dedimos.minedu.gov.gr/wp-content/uploads/2026/08/ΑΠΟΦΑΣΗ-ΚΥΡΩΣΗΣ-ΠΙΝΑΚΩΝ-ΑΠΟΣΠΑΣΕΩΝ-ΔΗΜΩΣ-2026-27_ΑΝΑΚ_signed.pdf#page=4";
 
-function valueLabel(value) {
-  return Number.isInteger(value) ? String(value) : statuses[value] ?? "Μη διαθέσιμο";
+function node(tag, value = "", className = "") {
+  const item = document.createElement(tag);
+  item.textContent = value;
+  item.className = className;
+  return item;
 }
 
-function element(tag, value) {
-  const node = document.createElement(tag);
-  node.textContent = value;
-  return node;
+function shareText([low, high]) {
+  return low === high ? percent.format(low) + "%" : percent.format(low) + "–" + percent.format(high) + "%";
 }
 
-function render() {
-  const snapshot = snapshots.find(item => item.date === year.value);
-  const candidates = snapshot.schools.filter(row => !level.value || row.level === level.value)
-    .sort((a, b) => a.school.localeCompare(b.school, "el"));
-  const selectedSchool = school.value;
-  school.replaceChildren(new Option("Όλα τα σχολεία", ""), ...candidates.map(row => new Option(row.school, row.school)));
-  if (candidates.some(row => row.school === selectedSchool)) school.value = selectedSchool;
-  const visible = candidates.filter(row => !school.value || row.school === school.value);
-
-  document.getElementById("staffing-date").textContent = `Απογραφή ${formatDate.format(new Date(snapshot.date))}`;
-  document.getElementById("staffing-totals").replaceChildren(...snapshot.totals.map((value, i) => {
-    const card = document.createElement("dl");
-    card.className = "staffing-total";
-    card.append(element("dt", labels[i]), element("dd", valueLabel(value)));
-    return card;
-  }));
-  document.getElementById("staffing-coverage").textContent = `${visible.length} από ${snapshot.schools.length} σχολεία του έτους`;
-  document.getElementById("staffing-rows").replaceChildren(...visible.map(row => {
-    const tr = document.createElement("tr");
-    const heading = element("th", row.school);
-    heading.scope = "row";
-    tr.append(heading);
-    for (const value of row.counts) {
-      const td = element("td", valueLabel(value));
-      td.className = "staffing-value";
-      if (Number.isInteger(value)) {
-        const bar = document.createElement("span");
-        bar.className = "staffing-bar";
-        bar.setAttribute("aria-hidden", "true");
-        bar.style.width = `${100 * value / scale}%`;
-        td.append(bar);
-      } else {
-        td.classList.add("staffing-unavailable");
-      }
-      tr.append(td);
-    }
-    return tr;
-  }));
+function mix(share, counts) {
+  const [low, high] = share;
+  const bar = node("div", "", counts ? "staffing-mix large" : "staffing-mix");
+  if (counts) {
+    bar.setAttribute("role", "img");
+    bar.setAttribute("aria-label", counts[0] + " τοποθετήσεις μονίμων και " + counts[1] + " αναπληρωτών");
+  } else {
+    bar.setAttribute("aria-hidden", "true");
+  }
+  const widths = [100 - high, high - low, low];
+  const values = counts ? [counts[0], "", counts[1]] : ["", "", ""];
+  ["permanent", "uncertain", "substitute"].forEach((name, i) => {
+    if (!widths[i]) return;
+    const segment = node("span", values[i], name);
+    segment.style.width = widths[i] + "%";
+    bar.append(segment);
+  });
+  return bar;
 }
 
-year.replaceChildren(...snapshots.map(snapshot => new Option(snapshot.year, snapshot.date)));
-for (const filter of [year, level, school]) filter.addEventListener("change", render);
-render();
+function chartRow(row) {
+  const isSchool = Boolean(row.school);
+  const isKozani = row.school === "ΓΕΛ Κοζάνης";
+  const line = node("div", "", "staffing-row" + (isSchool ? "" : " staffing-region-head") + (isKozani ? " kozani" : ""));
+  line.append(node("strong", row.school || row.region));
+  const demand = node("div");
+  demand.append(node("span", "Πρώτες προτιμήσεις / θέση", "staffing-mobile-label"));
+  const demandChart = node("div", "", "staffing-demand");
+  if (Number.isInteger(row.choices)) {
+    const ratio = row.choices / row.places;
+    const track = node("div", "", "staffing-demand-track" + (row.complete ? "" : " partial"));
+    track.setAttribute("aria-hidden", "true");
+    track.style.setProperty("--reference", 100 / demandScale + "%");
+    const width = node("span");
+    width.style.width = 100 * ratio / demandScale + "%";
+    track.append(width);
+    const label = node("span", (row.complete ? "" : "≥") + decimal.format(ratio));
+    label.setAttribute("aria-label", "Πρώτες προτιμήσεις ανά θέση " + label.textContent);
+    label.title = row.choices + " πρώτες προτιμήσεις για " + row.places + " θέσεις";
+    demandChart.append(track, label);
+  } else {
+    demandChart.append(node("span", "1–4 / " + row.places));
+  }
+  demand.append(demandChart);
+  line.append(demand);
+  const coverage = node("div");
+  coverage.append(node("span", "Κάλυψη θητείας", "staffing-mobile-label"),
+    node("span", (row.filled === "small" ? "1–4" : row.filled) + " / " + row.places));
+  line.append(coverage);
+  const share = node("div", "", "staffing-share");
+  const shareValue = node("span", shareText(row.share));
+  shareValue.setAttribute("aria-label", "Μερίδιο αναπληρωτών " + shareValue.textContent);
+  share.append(mix(row.share), shareValue);
+  line.append(share);
+  return line;
+}
+
+function renderSchools() {
+  const visible = schoolRows.filter(row => !level.value || row.level === level.value);
+  const blocks = regions.flatMap(region => {
+    const rows = visible.filter(row => row.region === region.region).sort((a, b) => {
+      const ratio = row => Number.isInteger(row.choices) ? row.choices / row.places : -1;
+      return ratio(b) - ratio(a) || a.school.localeCompare(b.school, "el");
+    });
+    if (!rows.length) return [];
+    const block = node("div", "", "staffing-region");
+    block.setAttribute("role", "group");
+    block.setAttribute("aria-label", region.region);
+    block.append(level.value ? node("div", region.region, "staffing-row staffing-region-head") : chartRow(region));
+    for (const row of rows) block.append(chartRow(row));
+    return [block];
+  });
+  document.getElementById("staffing-regions").replaceChildren(...blocks);
+  document.getElementById("staffing-coverage").textContent = visible.length + " από " + schoolRows.length + " σχολεία";
+}
+
+document.getElementById("staffing-date").textContent =
+  latest.schoolCount + " σχολεία · Απογραφή " + dateFormat.format(new Date(latest.date));
+
+const [subsLow, subsHigh] = network.substitutes;
+const substituteCount = subsLow === subsHigh ? integer.format(subsLow) : integer.format(subsLow) + "–" + integer.format(subsHigh);
+const totalLow = network.permanent + subsLow;
+const totalHigh = network.permanent + subsHigh;
+document.getElementById("staffing-network-summary").textContent = (totalLow === totalHigh ? integer.format(totalLow) :
+  integer.format(totalLow) + "–" + integer.format(totalHigh)) + " καταγεγραμμένες ενεργές κύριες διοικητικές τοποθετήσεις";
+const labels = node("div", "", "staffing-network-labels");
+labels.append(node("span", shareText([100 - network.share[1], 100 - network.share[0]]) + " Μόνιμοι"),
+  node("span", shareText(network.share) + " Αναπληρωτές"));
+document.getElementById("staffing-network-mix").append(labels, mix(network.share, [integer.format(network.permanent), substituteCount]));
+
+const counts = document.getElementById("staffing-counts");
+["διετούς θητείας", "τετραετούς θητείας", "αποσπάσεις από τελικές πράξεις"].forEach((label, i) => {
+  const item = node("li");
+  item.append(node("strong", integer.format(latest.totals[i])), " " + label);
+  counts.append(item);
+});
+
+const comparison = document.getElementById("staffing-comparison");
+for (const [label, first, last] of [
+  ["Σχολεία του δικτύου", oldest.schoolCount, latest.schoolCount],
+  ["Δημοσιευμένες σχολικές τοποθετήσεις αναπληρωτών", oldest.totals[3], latest.totals[3]],
+]) {
+  const field = node("div");
+  field.append(node("dt", label), node("dd", integer.format(first) + " → " + integer.format(last)));
+  comparison.append(field);
+}
+comparison.setAttribute("aria-label", oldest.year + " έως " + latest.year);
+comparison.after(node("p", oldest.year + " → " + latest.year, "staffing-muted"));
+
+document.getElementById("staffing-tenure-summary").textContent =
+  "≥" + integer.format(network.choices) + " πρώτες προτιμήσεις · " + network.filled + " από " +
+  network.places + " προκηρυχθείσες θέσεις με ενεργή αντιστοίχιση (" +
+  percent.format(100 * network.filled / network.places) + "%)";
+
+if (kozaniSelection && latest.date === "2026-12-02") {
+  const note = document.getElementById("staffing-kozani");
+  const line = node("p");
+  const source = node("a", "Κυρωμένος πίνακας ΔΕΔΗΜΩΣ, σελ. 4");
+  source.href = selectionSource;
+  line.append(node("strong", "ΓΕΛ Κοζάνης"), " · " + kozaniSelection +
+    " κυρωμένη επιλογή για απόσπαση. Εκκρεμεί το τεκμήριο της τελικής πράξης. ", source);
+  note.append(line);
+  note.hidden = false;
+}
+
+level.addEventListener("change", renderSchools);
+renderSchools();

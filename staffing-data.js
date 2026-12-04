@@ -1,346 +1,361 @@
-window.staffing = [
-  {
-    "date": "2026-12-02",
-    "year": "2026–2027",
-    "totals": [
-      183,
-      159,
-      29,
-      210
-    ],
-    "schools": [
-      {
-        "school": "Ημερήσιο Γυμνάσιο Κολωνού Δήμου Αθηναίων",
-        "level": "Γυμνάσιο",
-        "counts": [
-          7,
-          12,
-          "hidden",
-          12
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γυμνάσιο Περιστερίου",
-        "level": "Γυμνάσιο",
-        "counts": [
-          "hidden",
-          9,
-          "hidden",
-          11
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γυμνάσιο Αχαρνών",
-        "level": "Γυμνάσιο",
-        "counts": [
-          "hidden",
-          6,
-          "hidden",
-          17
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γενικό Λύκειο Κολωνού Δήμου Αθηναίων",
-        "level": "Λύκειο",
-        "counts": [
-          "hidden",
-          7,
-          7,
-          9
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γενικό Λύκειο Περιστερίου «Οδυσσέας Ελύτης»",
-        "level": "Λύκειο",
-        "counts": [
-          12,
-          6,
-          "hidden",
-          8
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γενικό Λύκειο Αχαρνών",
-        "level": "Λύκειο",
-        "counts": [
-          "hidden",
-          9,
-          "hidden",
-          23
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γυμνάσιο Θεσσαλονίκης",
-        "level": "Γυμνάσιο",
-        "counts": [
-          "hidden",
-          13,
-          "hidden",
-          "hidden"
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γενικό Λύκειο Θεσσαλονίκης «Περικλής Στεφανίδης»",
-        "level": "Λύκειο",
-        "counts": [
-          "hidden",
-          10,
-          "hidden",
-          "hidden"
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γυμνάσιο Κοζάνης",
-        "level": "Γυμνάσιο",
-        "counts": [
-          8,
-          10,
-          null,
-          "hidden"
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γενικό Λύκειο Κοζάνης",
-        "level": "Λύκειο",
-        "counts": [
-          19,
-          11,
-          null,
-          12
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γυμνάσιο Ξάνθης",
-        "level": "Γυμνάσιο",
-        "counts": [
-          12,
-          10,
-          null,
-          17
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γενικό Λύκειο Ξάνθης",
-        "level": "Λύκειο",
-        "counts": [
-          19,
-          12,
-          null,
-          14
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γυμνάσιο Αιγάλεω",
-        "level": "Γυμνάσιο",
-        "counts": [
-          7,
-          "hidden",
-          "hidden",
-          11
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γενικό Λύκειο Αιγάλεω",
-        "level": "Λύκειο",
-        "counts": [
-          "hidden",
-          "hidden",
-          "hidden",
-          11
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γυμνάσιο Ρόδου",
-        "level": "Γυμνάσιο",
-        "counts": [
-          17,
-          "hidden",
-          null,
-          13
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γενικό Λύκειο Ρόδου",
-        "level": "Λύκειο",
-        "counts": [
-          14,
-          6,
-          null,
-          12
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γυμνάσιο Πύργου Ηλείας",
-        "level": "Γυμνάσιο",
-        "counts": [
-          5,
-          "hidden",
-          null,
-          16
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γενικό Λύκειο Πύργου Ηλείας",
-        "level": "Λύκειο",
-        "counts": [
-          11,
-          5,
-          null,
-          7
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γυμνάσιο Ηρακλείου",
-        "level": "Γυμνάσιο",
-        "counts": [
-          10,
-          14,
-          "hidden",
-          6
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γενικό Λύκειο Ηρακλείου",
-        "level": "Λύκειο",
-        "counts": [
-          13,
-          7,
-          null,
-          "hidden"
-        ]
-      }
-    ]
-  },
-  {
-    "date": "2025-12-02",
-    "year": "2025–2026",
-    "totals": [
-      119,
-      "na",
-      76,
-      183
-    ],
-    "schools": [
-      {
-        "school": "Ημερήσιο Γυμνάσιο Κολωνού Δήμου Αθηναίων",
-        "level": "Γυμνάσιο",
-        "counts": [
-          8,
-          "na",
-          9,
-          9
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γυμνάσιο Περιστερίου",
-        "level": "Γυμνάσιο",
-        "counts": [
-          "hidden",
-          "na",
-          8,
-          10
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γυμνάσιο Αχαρνών",
-        "level": "Γυμνάσιο",
-        "counts": [
-          "hidden",
-          "na",
-          9,
-          32
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γενικό Λύκειο Κολωνού Δήμου Αθηναίων",
-        "level": "Λύκειο",
-        "counts": [
-          "hidden",
-          "na",
-          5,
-          21
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γενικό Λύκειο Περιστερίου «Οδυσσέας Ελύτης»",
-        "level": "Λύκειο",
-        "counts": [
-          13,
-          "na",
-          7,
-          6
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γενικό Λύκειο Αχαρνών",
-        "level": "Λύκειο",
-        "counts": [
-          "hidden",
-          "na",
-          9,
-          31
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γυμνάσιο Θεσσαλονίκης",
-        "level": "Γυμνάσιο",
-        "counts": [
-          "hidden",
-          "na",
-          9,
-          10
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γενικό Λύκειο Θεσσαλονίκης «Περικλής Στεφανίδης»",
-        "level": "Λύκειο",
-        "counts": [
-          5,
-          "na",
-          8,
-          5
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γυμνάσιο Κοζάνης",
-        "level": "Γυμνάσιο",
-        "counts": [
-          9,
-          "na",
-          5,
-          15
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γενικό Λύκειο Κοζάνης",
-        "level": "Λύκειο",
-        "counts": [
-          21,
-          "na",
-          7,
-          12
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γυμνάσιο Ξάνθης",
-        "level": "Γυμνάσιο",
-        "counts": [
-          17,
-          "na",
-          null,
-          18
-        ]
-      },
-      {
-        "school": "Ημερήσιο Γενικό Λύκειο Ξάνθης",
-        "level": "Λύκειο",
-        "counts": [
-          25,
-          "na",
-          null,
-          14
-        ]
-      }
-    ]
-  }
-];
+window.staffing = {
+  "snapshots": [
+    {
+      "date": "2026-12-02",
+      "year": "2026–2027",
+      "totals": [
+        183,
+        159,
+        29,
+        210
+      ],
+      "schoolCount": 20
+    },
+    {
+      "date": "2025-12-02",
+      "year": "2025–2026",
+      "totals": [
+        119,
+        "na",
+        76,
+        183
+      ],
+      "schoolCount": 12
+    }
+  ],
+  "composition": [
+    {
+      "school": null,
+      "level": null,
+      "region": "Δίκτυο",
+      "places": 327,
+      "choices": 284,
+      "complete": false,
+      "filled": 155,
+      "share": [
+        35.92,
+        35.92
+      ],
+      "permanent": 371,
+      "substitutes": [
+        208,
+        208
+      ]
+    },
+    {
+      "school": null,
+      "level": null,
+      "region": "Αττική",
+      "places": 150,
+      "choices": 94,
+      "complete": false,
+      "filled": 52,
+      "share": [
+        44.69,
+        44.93
+      ],
+      "permanent": 125,
+      "substitutes": [
+        101,
+        102
+      ]
+    },
+    {
+      "school": "Γυμνάσιο Αιγάλεω",
+      "level": "Γυμνάσιο",
+      "region": "Αττική",
+      "places": 9,
+      "choices": "small",
+      "complete": false,
+      "filled": "small",
+      "share": [
+        50,
+        55
+      ]
+    },
+    {
+      "school": "ΓΕΛ Αιγάλεω",
+      "level": "Λύκειο",
+      "region": "Αττική",
+      "places": 14,
+      "choices": "small",
+      "complete": true,
+      "filled": "small",
+      "share": [
+        50,
+        55
+      ]
+    },
+    {
+      "school": "Γυμνάσιο Αχαρνών",
+      "level": "Γυμνάσιο",
+      "region": "Αττική",
+      "places": 31,
+      "choices": 12,
+      "complete": true,
+      "filled": 6,
+      "share": [
+        45,
+        50
+      ]
+    },
+    {
+      "school": "ΓΕΛ Αχαρνών",
+      "level": "Λύκειο",
+      "region": "Αττική",
+      "places": 27,
+      "choices": 16,
+      "complete": true,
+      "filled": 9,
+      "share": [
+        60,
+        65
+      ]
+    },
+    {
+      "school": "Γυμνάσιο Κολωνού",
+      "level": "Γυμνάσιο",
+      "region": "Αττική",
+      "places": 23,
+      "choices": 21,
+      "complete": true,
+      "filled": 12,
+      "share": [
+        35,
+        40
+      ]
+    },
+    {
+      "school": "ΓΕΛ Κολωνού",
+      "level": "Λύκειο",
+      "region": "Αττική",
+      "places": 19,
+      "choices": 12,
+      "complete": true,
+      "filled": 7,
+      "share": [
+        30,
+        35
+      ]
+    },
+    {
+      "school": "Γυμνάσιο Περιστερίου",
+      "level": "Γυμνάσιο",
+      "region": "Αττική",
+      "places": 17,
+      "choices": 15,
+      "complete": true,
+      "filled": 9,
+      "share": [
+        35,
+        45
+      ]
+    },
+    {
+      "school": "ΓΕΛ Περιστερίου",
+      "level": "Λύκειο",
+      "region": "Αττική",
+      "places": 10,
+      "choices": 12,
+      "complete": false,
+      "filled": 6,
+      "share": [
+        25,
+        30
+      ]
+    },
+    {
+      "school": null,
+      "level": null,
+      "region": "Θεσσαλονίκη",
+      "places": 25,
+      "choices": 57,
+      "complete": true,
+      "filled": 22,
+      "share": [
+        10.81,
+        13.16
+      ],
+      "permanent": 33,
+      "substitutes": [
+        4,
+        5
+      ]
+    },
+    {
+      "school": "Γυμνάσιο Θεσσαλονίκης",
+      "level": "Γυμνάσιο",
+      "region": "Θεσσαλονίκη",
+      "places": 14,
+      "choices": 30,
+      "complete": true,
+      "filled": 13,
+      "share": [
+        15,
+        20
+      ]
+    },
+    {
+      "school": "ΓΕΛ Θεσσαλονίκης",
+      "level": "Λύκειο",
+      "region": "Θεσσαλονίκη",
+      "places": 11,
+      "choices": 27,
+      "complete": true,
+      "filled": 9,
+      "share": [
+        0,
+        10
+      ]
+    },
+    {
+      "school": null,
+      "level": null,
+      "region": "Υπόλοιπη χώρα",
+      "places": 152,
+      "choices": 133,
+      "complete": false,
+      "filled": 81,
+      "share": [
+        32.17,
+        32.38
+      ],
+      "permanent": 213,
+      "substitutes": [
+        101,
+        102
+      ]
+    },
+    {
+      "school": "Γυμνάσιο Ηρακλείου",
+      "level": "Γυμνάσιο",
+      "region": "Υπόλοιπη χώρα",
+      "places": 16,
+      "choices": 25,
+      "complete": true,
+      "filled": 14,
+      "share": [
+        15,
+        20
+      ]
+    },
+    {
+      "school": "ΓΕΛ Ηρακλείου",
+      "level": "Λύκειο",
+      "region": "Υπόλοιπη χώρα",
+      "places": 6,
+      "choices": 12,
+      "complete": false,
+      "filled": 6,
+      "share": [
+        0,
+        5
+      ]
+    },
+    {
+      "school": "Γυμνάσιο Κοζάνης",
+      "level": "Γυμνάσιο",
+      "region": "Υπόλοιπη χώρα",
+      "places": 11,
+      "choices": 15,
+      "complete": false,
+      "filled": 10,
+      "share": [
+        15,
+        25
+      ]
+    },
+    {
+      "school": "ΓΕΛ Κοζάνης",
+      "level": "Λύκειο",
+      "region": "Υπόλοιπη χώρα",
+      "places": 16,
+      "choices": 21,
+      "complete": true,
+      "filled": 11,
+      "share": [
+        25,
+        30
+      ]
+    },
+    {
+      "school": "Γυμνάσιο Ξάνθης",
+      "level": "Γυμνάσιο",
+      "region": "Υπόλοιπη χώρα",
+      "places": 20,
+      "choices": 18,
+      "complete": true,
+      "filled": 9,
+      "share": [
+        40,
+        45
+      ]
+    },
+    {
+      "school": "ΓΕΛ Ξάνθης",
+      "level": "Λύκειο",
+      "region": "Υπόλοιπη χώρα",
+      "places": 20,
+      "choices": 17,
+      "complete": true,
+      "filled": 12,
+      "share": [
+        25,
+        35
+      ]
+    },
+    {
+      "school": "Γυμνάσιο Πύργου",
+      "level": "Γυμνάσιο",
+      "region": "Υπόλοιπη χώρα",
+      "places": 20,
+      "choices": 6,
+      "complete": true,
+      "filled": "small",
+      "share": [
+        60,
+        65
+      ]
+    },
+    {
+      "school": "ΓΕΛ Πύργου",
+      "level": "Λύκειο",
+      "region": "Υπόλοιπη χώρα",
+      "places": 12,
+      "choices": 6,
+      "complete": false,
+      "filled": 5,
+      "share": [
+        25,
+        35
+      ]
+    },
+    {
+      "school": "Γυμνάσιο Ρόδου",
+      "level": "Γυμνάσιο",
+      "region": "Υπόλοιπη χώρα",
+      "places": 17,
+      "choices": 5,
+      "complete": false,
+      "filled": "small",
+      "share": [
+        30,
+        40
+      ]
+    },
+    {
+      "school": "ΓΕΛ Ρόδου",
+      "level": "Λύκειο",
+      "region": "Υπόλοιπη χώρα",
+      "places": 14,
+      "choices": 8,
+      "complete": true,
+      "filled": 6,
+      "share": [
+        35,
+        40
+      ]
+    }
+  ],
+  "kozaniSelection": 1
+};

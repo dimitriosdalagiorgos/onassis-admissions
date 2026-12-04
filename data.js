@@ -316,15 +316,20 @@ window.admissions = {
       "year": "2025–26",
       "phase": "main",
       "grade": "Α΄",
-      "applications": null,
+      "applications": 133,
       "winners": null,
       "attended": null,
       "attendanceStatus": "unknown",
       "attendanceRate": null,
-      "roster": "",
+      "roster": "Τ.Α.Π. · διαθέσιμη ανάρτηση μετά την εξέταση",
       "box": null,
       "restricted": false,
-      "sources": []
+      "sources": [
+        {
+          "url": "https://dedimos.minedu.gov.gr/nea/anakoinoseis/pinakes-ypopsifion-dim-o-s-me-tin-katigoria-tou-kritiriou-tou-geografikou-paragonta-entopiotita/",
+          "role": "applications"
+        }
+      ]
     },
     {
       "school": "Λύκειο Κοζάνης",
@@ -461,15 +466,20 @@ window.admissions = {
       "year": "2025–26",
       "phase": "main",
       "grade": "Α΄",
-      "applications": null,
+      "applications": 214,
       "winners": null,
       "attended": null,
       "attendanceStatus": "unknown",
       "attendanceRate": null,
-      "roster": "",
+      "roster": "Τ.Α.Π. · διαθέσιμη ανάρτηση μετά την εξέταση",
       "box": null,
       "restricted": false,
-      "sources": []
+      "sources": [
+        {
+          "url": "https://dedimos.minedu.gov.gr/nea/anakoinoseis/pinakes-ypopsifion-dim-o-s-me-tin-katigoria-tou-kritiriou-tou-geografikou-paragonta-entopiotita/",
+          "role": "applications"
+        }
+      ]
     },
     {
       "school": "Γυμνάσιο Αιγάλεω",
